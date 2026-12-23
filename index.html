@@ -154,7 +154,7 @@ main{max-width:560px;margin:0 auto;padding:24px 16px 120px}
 <section class="step" id="s5">
   <p class="rubriek" style="text-align:center">Ingeschreven</p>
   <h1 class="gxi-h1 kop">Welkom!</h1>
-  <p class="sub">Je kaart is gedrukt. Met de intrede van het nieuwe jaar opent Level I.</p>
+  <p class="sub">Je kaart is gedrukt. Binnenkort openen we de eerste spelronde.</p>
   <div class="kaart" id="kaart5"></div>
   <div class="ruit"><i></i></div>
   <p style="text-align:center;margin:0">Hoogachtend,<br><span class="gxi-merk" style="color:var(--gold)">Crewppe '27</span></p>
@@ -299,6 +299,7 @@ const rustig=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ROM=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
 const rom=n=>{let s='';for(const[v,t]of ROM)while(n>=v){s+=t;n-=v}return s||'–'};
 const lvnr=n=>n===0?'0':rom(n);
+const rondeNaam=n=>n===0?'Voorronde':'Ronde '+rom(n);
 const romDatum=d=>`${rom(d.getDate())} · ${rom(d.getMonth()+1)} · ${rom(d.getFullYear())}`;
 const tijd=d=>d.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'}).replace(':','.');
 
@@ -458,10 +459,10 @@ function volgendeOpening(){
   return st.levels.filter(l=>!l.open&&l.opent_op&&new Date(l.opent_op)>nu).sort((a,b)=>new Date(a.opent_op)-new Date(b.opent_op))[0];
 }
 onToon.spel=()=>{
-  const el=$('spel'),op=open(),onopgelost=op.filter(l=>!l.opgelost&&l.soort!=='info');
+  const el=$('spel'),op=open(),onopgelost=op.filter(l=>!l.opgelost&&l.soort!=='info'&&!l.gesloten);
   let lv=gekozen!=null?op.find(l=>l.nr===gekozen):null;
   if(!lv)lv=onopgelost[onopgelost.length-1]||null;
-  const lijst=op.length?`<div class="ruit"><i></i></div><p class="rubriek">Alle levels</p><ul class="lijst">${op.slice().reverse().map(l=>`<li><button data-lv="${l.nr}"><span class="nr">${lvnr(l.nr)}</span><span>${esc(l.titel)}</span><span class="st${l.opgelost||l.soort==='info'?' ok':''}">${l.soort==='info'?'gelezen':l.opgelost?'opgelost · '+l.mijn_punten+' pt':'open'}</span></button></li>`).join('')}</ul>`:'';
+  const lijst=op.length?`<div class="ruit"><i></i></div><p class="rubriek">Alle rondes</p><ul class="lijst">${op.slice().reverse().map(l=>`<li><button data-lv="${l.nr}"><span class="nr">${lvnr(l.nr)}</span><span>${esc(l.titel)}</span><span class="st${l.opgelost||l.soort==='info'?' ok':''}">${l.soort==='info'?'gelezen':l.opgelost?'opgelost · '+l.mijn_punten+' pt':l.gesloten?'gesloten':'open'}</span></button></li>`).join('')}</ul>`:'';
   el.innerHTML=(lv?levelHTML(lv):wachtHTML())+lijst;
   if(lv)bindLevel(lv);else startKlok();
   el.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{gekozen=+b.dataset.lv;onToon.spel();window.scrollTo({top:0,behavior:rustig()?'auto':'smooth'})});
@@ -469,19 +470,20 @@ onToon.spel=()=>{
 };
 function mediaHTML(l){
   if(!l.media_url)return'';
-  return `<div class="media">${(l.media_type||'').startsWith('video')?`<video src="${esc(l.media_url)}" controls playsinline></video>`:`<img src="${esc(l.media_url)}" alt="Beeld bij level ${lvnr(l.nr)}">`}</div>`;
+  return `<div class="media">${(l.media_type||'').startsWith('video')?`<video src="${esc(l.media_url)}" controls playsinline></video>`:`<img src="${esc(l.media_url)}" alt="Beeld bij ${rondeNaam(l.nr)}">`}</div>`;
 }
 function levelHTML(l){
   const n=lvnr(l.nr);
   let invul='';
   if(l.soort==='info'){invul=l.onthulling?`<div class="goed">♥ Mededeling<p>${esc(l.onthulling)}</p></div>`:'';}
+  else if(!l.opgelost&&l.gesloten){invul=`<div class="goed" style="border-color:var(--silver);color:var(--silver)">♥ Gesloten<p>De deadline van deze ronde is verstreken. De Crewppe sluit de boeken.</p></div>`;}
   else if(l.opgelost){invul=`<div class="goed">♥ Opgelost · ${l.mijn_punten} punten${l.onthulling?`<p>${esc(l.onthulling)}</p>`:''}</div>`;}
   else if(l.soort==='meerkeuze'&&Array.isArray(l.opties)){invul=`<div class="opties" role="group" aria-label="Kies een antwoord">${l.opties.map(o=>`<button class="optie" aria-pressed="false">${esc(o)}</button>`).join('')}</div><div class="knoppen"><button class="gxi-actie" id="dien" disabled>Dien antwoord in</button></div><p class="melding" id="mlv" role="status"></p>`;}
   else{invul=`<label class="veld" for="antw">Jouw antwoord</label><input class="invoer" id="antw" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="knoppen"><button class="gxi-actie" id="dien">Dien antwoord in</button></div><p class="melding" id="mlv" role="status"></p>`;}
-  return `<div class="paneel"><p class="rubriek">Level ${n}</p><h1 class="gxi-h1 lvkop">${esc(l.titel)}</h1>${l.intro?`<p class="intro">${esc(l.intro)}</p>`:''}${mediaHTML(l)}${l.vraag?`<p class="intro"><strong>${esc(l.vraag)}</strong></p>`:''}<div id="invul">${invul}</div><p class="klok" style="font-size:14px;margin:12px 0 0">${l.aantal_opgelost} van de tien hebben dit level opgelost.</p></div>`;
+  return `<div class="paneel"><p class="rubriek">${rondeNaam(l.nr)}</p><h1 class="gxi-h1 lvkop">${esc(l.titel)}</h1>${l.intro?`<p class="intro">${esc(l.intro)}</p>`:''}${mediaHTML(l)}${l.vraag?`<p class="intro"><strong>${esc(l.vraag)}</strong></p>`:''}${l.sluit_op&&!l.opgelost&&!l.gesloten?`<p class="klok" style="font-size:15px">Deadline: ${romDatum(new Date(l.sluit_op))} om ${tijd(new Date(l.sluit_op))} uur</p>`:''}<div id="invul">${invul}</div><p class="klok" style="font-size:14px;margin:12px 0 0">${l.aantal_opgelost} van de tien hebben deze ronde opgelost.</p></div>`;
 }
 function bindLevel(l){
-  if(l.opgelost||l.soort==='info')return;
+  if(l.opgelost||l.soort==='info'||l.gesloten)return;
   let keuze=null;
   document.querySelectorAll('.optie').forEach(b=>b.onclick=()=>{document.querySelectorAll('.optie').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');keuze=b.textContent;$('dien').disabled=false;});
   const dien=async()=>{
@@ -505,11 +507,11 @@ function wachtHTML(){
   const gif=gifs.length?gifs[Math.floor(Math.random()*gifs.length)]:null;
   const ooit=open().length>0;
   const kop=ooit?'Even geduld, mannen':'Het spel begint';
-  const tekst=ooit?(w.tekst||'De Crewppe is aan het cooken op het volgende level.'):'Met de intrede van het nieuwe jaar opent Level I.';
+  const tekst=ooit?(w.tekst||'De Crewppe is aan het cooken op de volgende ronde.'):'Binnenkort openen we de eerste spelronde.';
   const top=st.scorebord.slice(0,3);
   return `<div class="wacht"><p class="rubriek">Wachtkamer</p><h1 class="gxi-h1 kop">${kop}</h1><p class="sub">${esc(tekst)}</p>
-  ${vo?`<p class="rubriek" style="color:var(--silver)">Level ${rom(vo.nr)} opent op ${romDatum(new Date(vo.opent_op))} om ${tijd(new Date(vo.opent_op))} uur</p><p class="teller-groot" id="dagen"></p><p class="klok" id="klok"></p>`:`<p class="rubriek" style="color:var(--silver)">De Crewppe maakt de datum nog bekend</p>`}
-  ${gif?`<div class="gif"><img src="${esc(gif)}" alt="Beeldmateriaal uit de archieven van de Gruppe"></div>`:''}
+  ${vo?`<p class="rubriek" style="color:var(--silver)">${rondeNaam(vo.nr)} opent op ${romDatum(new Date(vo.opent_op))} om ${tijd(new Date(vo.opent_op))} uur</p><p class="teller-groot" id="dagen"></p><p class="klok" id="klok"></p>`:`<p class="rubriek" style="color:var(--silver)">De Crewppe maakt de datum nog bekend</p>`}
+  ${gif?`<div class="gif"><img src="${esc(gif)}" alt="Beeldmateriaal uit de archieven van de Gruppe"></div><p class="klok" style="font-style:italic;margin-top:12px">Geniet ondertussen van hoe hontig dit preike al is.</p>`:''}
   ${ooit&&top.length?`<div class="ruit"><i></i></div><p class="rubriek">Bovenaan het bord</p><p>${top.map(s=>esc(s.naam)).join(' · ')}</p>`:''}</div>`;
 }
 let klokTimer=null;
@@ -528,17 +530,15 @@ function startKlok(){
 
 /* ---------- STAND ---------- */
 onToon.stand=()=>{
-  const sb=st.scorebord.map(s=>({...s,rest:Math.max(0,501-s.punten)}));
-  let rang=0,vorige=null;
-  const rijen=sb.map((s,i)=>{if(s.rest!==vorige){rang=i+1;vorige=s.rest;}return `<tr class="${s.ik?'ik':''}"><td class="r">${rang}</td><td><span class="wie"><span class="ov bol">${s.foto?`<img src="${s.foto}" alt="">`:esc(s.naam[0])}</span>${esc(s.naam)}</span></td><td class="r">${s.levels}</td><td class="rest">${s.rest}</td></tr>`}).join('');
-  $('stand').innerHTML=`<p class="rubriek"><span class="bull"></span>Het bord in De Skuur</p><h1 class="gxi-h1" style="margin:8px 0 4px">De stand</h1><p style="color:var(--silver);margin:0">Laagste restscore leidt. Iedereen begint op 501.</p>
-  <div class="bord"><table><thead><tr><th class="r">#</th><th>Speler</th><th class="r">Levels</th><th class="r">Rest</th></tr></thead><tbody>${rijen||'<tr><td colspan="4">Nog niemand aan de oche.</td></tr>'}</tbody></table></div>`;
+  const rijen=st.scorebord.map(s=>`<tr class="${s.ik?'ik':''}"><td><span class="wie"><span class="ov bol">${s.foto?`<img src="${esc(s.foto)}" alt="">`:esc(s.naam[0])}</span>${esc(s.naam)}</span></td><td class="r">${s.levels}</td><td class="rest">${s.punten}</td></tr>`).join('');
+  $('stand').innerHTML=`<p class="rubriek"><span class="bull"></span>Het bord in De Skuur</p><h1 class="gxi-h1" style="margin:8px 0 4px">De stand</h1><p style="color:var(--silver);margin:0">Punten per opgeloste ronde. Wie de meeste punten heeft, gooit de pijl het dichtst bij de bull.</p>
+  <div class="bord"><table><thead><tr><th>Speler</th><th class="r">Rondes</th><th class="r">Punten</th></tr></thead><tbody>${rijen||'<tr><td colspan="3">Nog niemand aan de oche.</td></tr>'}</tbody></table></div>`;
 };
 
 /* ---------- REGISTER ---------- */
 onToon.register=async()=>{
   const el=$('register');
-  el.innerHTML=`<p class="rubriek">Ledenregister</p><h1 class="gxi-h1" style="margin:8px 0 16px">De twaalf</h1><div class="raster" id="reg"><p class="laden">Bladeren…</p></div>`;
+  el.innerHTML=`<p class="rubriek">Ledenregister</p><h1 class="gxi-h1" style="margin:8px 0 16px">De twaalf preikes</h1><div class="raster" id="reg"><p class="laden">Bladeren…</p></div>`;
   try{kaarten=await rpc('gxi_kaarten');}catch(e){$('reg').innerHTML='<p class="laden">Het register is even zoek.</p>';return;}
   $('reg').innerHTML=kaarten.map(p=>miniHTML({...p,bezet:false,crew:false},false).replace('class="mini"','class="mini" data-reg')).join('');
   $('reg').onclick=e=>{const b=e.target.closest('.mini');if(!b)return;const p=kaarten.find(k=>k.nr===b.dataset.nr);
@@ -556,10 +556,10 @@ onToon.beheer=async()=>{
   <h2 class="gxi-h2">Leden</h2><div class="scroll"><table><thead><tr><th>Nr</th><th>Lid</th><th>Status</th><th>Neut</th><th></th></tr></thead><tbody>
   ${spelers.map(s=>`<tr><td>${esc(s.nr)}</td><td>${esc(s.naam)}</td><td>${s.crew?'Crewppe':s.geclaimd?'geclaimd'+(s.heeft_foto?' · foto':''):'open'}</td><td>${s.geclaimd?s.neut_pogingen:''}</td><td class="rij">${s.geclaimd?`<button class="klein" data-link="${esc(s.code)}">Herstellink</button><button class="klein" data-reset="${s.id}" data-naam="${esc(s.naam)}">Reset</button>`:''}</td></tr>`).join('')}
   </tbody></table></div>
-  <h2 class="gxi-h2">Levels</h2><div class="scroll"><table><thead><tr><th>Nr</th><th>Titel</th><th>Opent</th><th>Status</th><th></th></tr></thead><tbody>
-  ${bh.levels.map(l=>`<tr><td>${lvnr(l.nr)}</td><td>${esc(l.titel)}</td><td>${l.handmatig_open?'met de hand':l.opent_op?new Date(l.opent_op).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'–'}</td><td>${l.is_open?'open':l.klaar?'klaar':'concept'} · ${l.aantal_opgelost} opgelost</td><td><button class="klein" data-bewerk="${l.nr}">Bewerk</button></td></tr>`).join('')}
+  <h2 class="gxi-h2">Rondes</h2><div class="scroll"><table><thead><tr><th>Nr</th><th>Titel</th><th>Opent</th><th>Deadline</th><th>Status</th><th></th></tr></thead><tbody>
+  ${bh.levels.map(l=>`<tr><td>${lvnr(l.nr)}</td><td>${esc(l.titel)}</td><td>${l.handmatig_open?'met de hand':l.opent_op?new Date(l.opent_op).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'–'}</td><td>${l.sluit_op?new Date(l.sluit_op).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'–'}</td><td>${l.is_open?(l.sluit_op&&new Date(l.sluit_op)<new Date()?'gesloten':'open'):l.klaar?'klaar':'concept'} · ${l.aantal_opgelost} opgelost</td><td><button class="klein" data-bewerk="${l.nr}">Bewerk</button></td></tr>`).join('')}
   </tbody></table></div>
-  <div class="knoppen"><button class="tweede" id="nieuwlv">Nieuw level</button></div>
+  <div class="knoppen"><button class="tweede" id="nieuwlv">Nieuwe ronde</button></div>
   <div id="lvform"></div>
   <h2 class="gxi-h2">Wachtkamer</h2>
   <div class="form"><label>Tekst<textarea id="wt">${esc(bh.wachtkamer?.tekst||'')}</textarea></label>
@@ -576,23 +576,24 @@ onToon.beheer=async()=>{
 const lokaal=d=>{if(!d)return'';const t=new Date(d);const p=n=>String(n).padStart(2,'0');return `${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}T${p(t.getHours())}:${p(t.getMinutes())}`;};
 function lvForm(l){
   let media=l.media_url||'',mtype=l.media_type||'';
-  $('lvform').innerHTML=`<div class="paneel" style="margin-top:16px"><h3 class="gxi-h2">Level ${lvnr(l.nr)}</h3><div class="form">
+  $('lvform').innerHTML=`<div class="paneel" style="margin-top:16px"><h3 class="gxi-h2">${rondeNaam(l.nr)}</h3><div class="form">
   <label>Nummer<input id="fnr" type="number" min="0" value="${l.nr}"></label>
   <label>Titel<input id="ftitel" value="${esc(l.titel||'')}" placeholder="Bijvoorbeeld: De laatste pijl"></label>
   <label>Soort<select id="fsoort"><option value="vraag">Open vraag</option><option value="meerkeuze">Meerkeuze</option><option value="info">Mededeling (geen antwoord)</option></select></label>
   <label>Intro<textarea id="fintro">${esc(l.intro||'')}</textarea></label>
   <label>Beeld (foto, GIF of video)<input id="fmedia" type="file" accept="image/*,video/mp4"></label>
-  <div id="fprev">${media?'<p style="margin:0;font-size:14px">Er hangt een beeld aan dit level. <button class="klein" id="fweg">Weghalen</button></p>':''}</div>
+  <div id="fprev">${media?'<p style="margin:0;font-size:14px">Er hangt een beeld aan deze ronde. <button class="klein" id="fweg">Weghalen</button></p>':''}</div>
   <label>Vraag<input id="fvraag" value="${esc(l.vraag||'')}"></label>
   <label>Opties bij meerkeuze (één per regel)<textarea id="fopties">${esc((l.opties||[]).join('\n'))}</textarea></label>
   <label>Goede antwoord(en), gescheiden door |<input id="fantw" value="${esc(l.antwoord||'')}" autocomplete="off"></label>
   <label>Punten<input id="fpunten" type="number" min="1" value="${l.punten||10}"></label>
   <label>Onthulling na het oplossen<textarea id="fonth">${esc(l.onthulling||'')}</textarea></label>
   <label>Opent op<input id="fopent" type="datetime-local" value="${lokaal(l.opent_op)}"></label>
+  <label>Deadline (leeg = geen deadline)<input id="fsluit" type="datetime-local" value="${lokaal(l.sluit_op)}"></label>
   <label class="vinkje"><input type="checkbox" id="fhand" ${l.handmatig_open?'checked':''}> Nu met de hand openzetten</label>
-  <label class="vinkje"><input type="checkbox" id="fklaar" ${l.klaar?'checked':''}> Klaar (pas dan kan het level open)</label>
+  <label class="vinkje"><input type="checkbox" id="fklaar" ${l.klaar?'checked':''}> Klaar (pas dan kan de ronde open)</label>
   <div class="rij"><button class="gxi-actie" style="flex:1" id="fopslaan">Opslaan</button></div>
-  <div class="rij"><button class="klein" id="freset">Oplossingen wissen</button><button class="klein" id="fdel">Level verwijderen</button></div></div></div>`;
+  <div class="rij"><button class="klein" id="freset">Oplossingen wissen</button><button class="klein" id="fdel">Ronde verwijderen</button></div></div></div>`;
   $('fsoort').value=l.soort||'vraag';
   $('lvform').scrollIntoView({behavior:rustig()?'auto':'smooth'});
   $('fweg')&&($('fweg').onclick=()=>{media='';mtype='';$('fprev').innerHTML='<p style="margin:0;font-size:14px">Beeld wordt weggehaald bij opslaan.</p>';});
@@ -613,12 +614,12 @@ function lvForm(l){
     const o=$('fopent').value;
     const lv={nr:+$('fnr').value,titel:$('ftitel').value.trim(),soort:$('fsoort').value,intro:$('fintro').value,media_url:media,media_type:mtype,vraag:$('fvraag').value.trim(),
       opties:$('fopties').value.split('\n').map(s=>s.trim()).filter(Boolean),antwoord:$('fantw').value.trim(),punten:+$('fpunten').value||10,onthulling:$('fonth').value,
-      opent_op:o?new Date(o).toISOString():'',handmatig_open:$('fhand').checked,klaar:$('fklaar').checked};
+      opent_op:o?new Date(o).toISOString():'',sluit_op:$('fsluit').value?new Date($('fsluit').value).toISOString():'',handmatig_open:$('fhand').checked,klaar:$('fklaar').checked};
     if(lv.soort!=='info'&&!lv.antwoord){dialoog('Vul eerst het goede antwoord in.');return;}
-    try{await rpc('gxi_admin_level_opslaan',{p_code:code,p_level:lv});await dialoog('Level opgeslagen.');onToon.beheer();}catch(e){dialoog('Opslaan mislukt: '+e.message);}
+    try{await rpc('gxi_admin_level_opslaan',{p_code:code,p_level:lv});await dialoog('Ronde opgeslagen.');onToon.beheer();}catch(e){dialoog('Opslaan mislukt: '+e.message);}
   };
-  $('freset').onclick=async()=>{if(await dialoog('Alle oplossingen en pogingen van dit level wissen?',{ok:'Wissen',annuleer:'Annuleren'})){await rpc('gxi_admin_reset_level',{p_code:code,p_nr:l.nr});onToon.beheer();}};
-  $('fdel').onclick=async()=>{if(await dialoog('Dit level definitief verwijderen? Dat kan niet ongedaan worden gemaakt.',{ok:'Verwijderen',annuleer:'Annuleren'})){await rpc('gxi_admin_level_verwijderen',{p_code:code,p_nr:l.nr});onToon.beheer();}};
+  $('freset').onclick=async()=>{if(await dialoog('Alle oplossingen en pogingen van deze ronde wissen?',{ok:'Wissen',annuleer:'Annuleren'})){await rpc('gxi_admin_reset_level',{p_code:code,p_nr:l.nr});onToon.beheer();}};
+  $('fdel').onclick=async()=>{if(await dialoog('Deze ronde definitief verwijderen? Dat kan niet ongedaan worden gemaakt.',{ok:'Verwijderen',annuleer:'Annuleren'})){await rpc('gxi_admin_level_verwijderen',{p_code:code,p_nr:l.nr});onToon.beheer();}};
 }
 
 /* ---------- herstellink ---------- */
