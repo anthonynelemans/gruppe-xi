@@ -347,7 +347,7 @@ function tikAlles(){
   w.hidden=false;
   if(ms<=0){w.innerHTML='<b>Het Gruppe XI Weekend is begonnen</b>';return;}
   const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sec=Math.floor(ms/1e3)%60,p=n=>String(n).padStart(2,'0');
-  w.innerHTML=d>=1?`Nog <b>${rom(d)}</b> ${d===1?'dag':'dagen'} tot het weekend`:`Nog <b>${p(h)}:${p(m)}:${p(sec)}</b> tot het weekend`;
+  w.innerHTML=`Nog <b>${d}</b> ${d===1?'dag':'dagen'} <b>${p(h)}</b> uur <b>${p(m)}</b> min <b>${p(sec)}</b> sec`;
 }
 setInterval(()=>{if(!document.hidden)tikAlles();},1000);
 const lvnr=n=>n===0?'0':rom(n);
