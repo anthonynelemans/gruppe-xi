@@ -375,7 +375,14 @@ $('raster').onclick=async e=>{
   const b=e.target.closest('.mini');if(!b)return;
   const p=kaarten.find(k=>k.nr===b.dataset.nr);if(!p)return;
   if(p.crew){dialoog(`${p.bijnaam} zit in de Crewppe '27 en speelt niet mee.`);return;}
-  if(p.bezet){dialoog(`Deze kaart is al geclaimd door ${p.bijnaam}. Gij bent ${p.bijnaam} niet. Is dit toch jouw kaart? Vraag de Crewppe om een reset.`);return;}
+  if(p.bezet){
+    const n=await dialoog(`Deze kaart is al geclaimd. Zijt gij het echt, ${p.bijnaam}? Bewijs het met je voor- en achternaam.`,{invoer:true,ok:'Binnenkomen',annuleer:'Annuleren'});
+    if(!n)return;
+    const r=await rpc('gxi_herstel',{p_nr:p.nr,p_naam:n}).catch(()=>null);
+    if(!r){dialoog('Geen verbinding met De Skuur. Probeer het zo nog eens.');return;}
+    if(!r.ok){dialoog(r.bericht);return;}
+    opslag.set('gxi-code',r.code);dialoog(`Welkom terug, ${p.bijnaam}.`);start();return;
+  }
   kz=p;foto=null;b.classList.add('gekozen');setTimeout(()=>toon('s1'),260);
 };
 onToon.s1=()=>{$('vraag1').textContent=`Zijt gij ${kz.bijnaam}?`;const k=$('kaart1');k.innerHTML=kaartHTML(kz,null);k.classList.remove('draai');void k.offsetWidth;k.classList.add('draai');};
