@@ -184,8 +184,19 @@ label.veld{display:block;margin-top:20px;font-size:15px;color:var(--silver)}
 .wacht{text-align:center}
 .teller-groot{font:600 40px/48px Cinzel,serif;color:var(--gold);letter-spacing:.04em;margin:8px 0}
 .klok{font-variant-numeric:tabular-nums;color:var(--silver)}
-.gif{margin:14px auto 0;max-width:290px;width:82%;border:2px solid var(--ivory);box-shadow:0 0 0 6px var(--ink),0 0 0 7px var(--gold)}
-.gif img,.gif video{display:block;width:100%;height:auto}
+.wacht .kop{margin:4px 0 6px}
+.wacht .sub{margin-bottom:0}
+.w-beeld{margin:22px 0 0}
+.w-onder{font:italic 400 17px/24px 'Source Serif 4',serif;color:var(--ivory);margin:0 auto 14px;max-width:24em}
+.gif{display:inline-block;vertical-align:top;margin:7px;border:2px solid var(--ivory);box-shadow:0 0 0 6px var(--ink),0 0 0 7px var(--gold);line-height:0}
+.gif img,.gif video{display:block;width:auto;height:auto;max-width:min(270px,calc(100vw - 72px));max-height:min(300px,38vh);max-height:min(300px,38dvh)}
+.w-klok{margin:26px auto 0;max-width:340px;padding:12px 16px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+.w-klok .rubriek{margin:0;color:var(--silver)}
+.w-klok .teller-groot{font-size:30px;line-height:38px;margin:4px 0 0}
+.w-klok .klok{margin:0}
+.w-top{margin-top:20px}
+.w-top .rubriek{margin:0 0 4px}
+.w-top p{margin:0}
 </style>
 <section class="step" id="spel"></section>
 
@@ -510,10 +521,10 @@ function wachtHTML(){
   const kop=ooit?'Even geduld, mannen':'Het spel begint';
   const tekst=ooit?(w.tekst||'De Crewppe is aan het cooken op de volgende ronde.'):'Binnenkort openen we de eerste spelronde.';
   const top=st.scorebord.slice(0,3);
-  return `<div class="wacht"><p class="rubriek">Wachtkamer</p><h1 class="gxi-h1 kop">${kop}</h1><p class="sub">${esc(tekst)}</p>
-  ${vo?`<p class="rubriek" style="color:var(--silver)">${rondeNaam(vo.nr)} opent op ${romDatum(new Date(vo.opent_op))} om ${tijd(new Date(vo.opent_op))} uur</p><p class="teller-groot" id="dagen"></p><p class="klok" id="klok"></p>`:`<p class="rubriek" style="color:var(--silver)">De Crewppe maakt de datum nog bekend</p>`}
-  ${gif?`<p class="klok" style="font-style:italic;margin-top:20px">${esc(gif.tekst||'Geniet ondertussen van hoe hontig dit preike al is.')}</p><div class="gif">${/\.(mp4|webm|mov)$/i.test(gif.src)?`<video src="${esc(gif.src)}" autoplay muted loop playsinline aria-label="Beeldmateriaal uit de archieven van de Gruppe"></video>`:`<img src="${esc(gif.src)}" alt="Beeldmateriaal uit de archieven van de Gruppe">`}</div>`:''}
-  ${ooit&&top.length?`<div class="ruit"><i></i></div><p class="rubriek">Bovenaan het bord</p><p>${top.map(s=>esc(s.naam)).join(' · ')}</p>`:''}</div>`;
+  const beeld=gif?`<div class="w-beeld"><p class="w-onder">${esc(gif.tekst||'Geniet ondertussen van hoe hontig dit preike al is.')}</p><div class="gif">${/\.(mp4|webm|mov)$/i.test(gif.src)?`<video src="${esc(gif.src)}" autoplay muted loop playsinline aria-label="Beeldmateriaal uit de archieven van de Gruppe"></video>`:`<img src="${esc(gif.src)}" alt="Beeldmateriaal uit de archieven van de Gruppe">`}</div></div>`:'';
+  const klok=vo?`<div class="w-klok"><p class="rubriek">${rondeNaam(vo.nr)} opent op ${romDatum(new Date(vo.opent_op))} om ${tijd(new Date(vo.opent_op))} uur</p><p class="teller-groot" id="dagen"></p><p class="klok" id="klok"></p></div>`:`<div class="w-klok"><p class="rubriek">De Crewppe maakt de datum nog bekend</p></div>`;
+  const bord=ooit&&top.length?`<div class="w-top"><p class="rubriek">Bovenaan het bord</p><p>${top.map(s=>esc(s.naam)).join(' · ')}</p></div>`:'';
+  return `<div class="wacht"><p class="rubriek">Wachtkamer</p><h1 class="gxi-h1 kop">${kop}</h1><p class="sub">${esc(tekst)}</p>${beeld}${klok}${bord}</div>`;
 }
 let klokTimer=null;
 function startKlok(){
