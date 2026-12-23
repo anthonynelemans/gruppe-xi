@@ -226,7 +226,14 @@ label.veld{display:block;margin-top:20px;font-size:15px;color:var(--silver)}
 .bh h2{margin-top:32px}
 .bh table{width:100%;border-collapse:collapse;font-size:15px;line-height:20px}
 .bh td,.bh th{padding:8px 6px;border-bottom:1px solid rgb(225 224 222/.18);text-align:left;vertical-align:middle}
-.bh th{color:var(--silver);font-weight:600}
+.bh th{color:var(--silver);font-weight:600;font-size:13px}
+.bh td.r,.bh th.r{text-align:right}
+.bh td.nr{font-family:Cinzel,serif;color:var(--gold);white-space:nowrap}
+.bh td.stil{color:var(--silver)}
+.bh td.goud{color:var(--gold)}
+.bh td.knop{text-align:right;white-space:nowrap;width:1%}
+.bh td.knop .rij{justify-content:flex-end;flex-wrap:nowrap;gap:8px}
+.bh td{height:52px}
 .klein{min-height:40px;padding:6px 10px;border-radius:4px;border:1px solid var(--silver);background:transparent;color:var(--ivory);font-size:14px}
 .klein.goud{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 .form{display:grid;gap:12px;margin-top:12px}
@@ -567,11 +574,11 @@ onToon.beheer=async()=>{
   const basis=location.origin+location.pathname;
   const spelers=bh.spelers.filter(s=>s.nr);
   el.innerHTML=`<div class="bh"><p class="rubriek">Crewppe '27</p><h1 class="gxi-h1" style="margin:8px 0">Beheer</h1>
-  <h2 class="gxi-h2">Leden</h2><div class="scroll"><table><thead><tr><th>Nr</th><th>Lid</th><th>Status</th><th>Neut</th><th></th></tr></thead><tbody>
-  ${spelers.map(s=>`<tr><td>${esc(s.nr)}</td><td>${esc(s.naam)}</td><td>${s.crew?'Crewppe':s.geclaimd?'geclaimd'+(s.heeft_foto?' · foto':''):'open'}</td><td>${s.geclaimd?s.neut_pogingen:''}</td><td class="rij">${s.geclaimd?`<button class="klein" data-link="${esc(s.code)}">Herstellink</button><button class="klein" data-reset="${s.id}" data-naam="${esc(s.naam)}">Reset</button>`:''}</td></tr>`).join('')}
+  <h2 class="gxi-h2">Leden</h2><div class="scroll"><table><thead><tr><th>Nr</th><th>Lid</th><th>Status</th><th class="r">Neut</th><th></th></tr></thead><tbody>
+  ${spelers.map(s=>`<tr><td class="nr">${esc(s.nr)}</td><td>${esc(s.naam)}</td><td class="${s.geclaimd?'goud':'stil'}">${s.crew?'Crewppe':s.geclaimd?'binnen':'open'}</td><td class="r">${s.geclaimd?s.neut_pogingen:''}</td><td class="knop"><div class="rij">${s.geclaimd?`<button class="klein" data-link="${esc(s.code)}">Link</button><button class="klein" data-reset="${s.id}" data-naam="${esc(s.naam)}">Reset</button>`:''}</div></td></tr>`).join('')}
   </tbody></table></div>
   <h2 class="gxi-h2">Rondes</h2><div class="scroll"><table><thead><tr><th>Nr</th><th>Titel</th><th>Opent</th><th>Deadline</th><th>Status</th><th></th></tr></thead><tbody>
-  ${bh.levels.map(l=>`<tr><td>${lvnr(l.nr)}</td><td>${esc(l.titel)}</td><td>${l.handmatig_open?'met de hand':l.opent_op?new Date(l.opent_op).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'–'}</td><td>${l.sluit_op?new Date(l.sluit_op).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'–'}</td><td>${l.is_open?(l.sluit_op&&new Date(l.sluit_op)<new Date()?'gesloten':'open'):l.klaar?'klaar':'concept'} · ${l.aantal_opgelost} opgelost</td><td><button class="klein" data-bewerk="${l.nr}">Bewerk</button></td></tr>`).join('')}
+  ${bh.levels.map(l=>`<tr><td>${lvnr(l.nr)}</td><td>${esc(l.titel)}</td><td>${l.handmatig_open?'met de hand':l.opent_op?new Date(l.opent_op).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'–'}</td><td>${l.sluit_op?new Date(l.sluit_op).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'–'}</td><td>${l.is_open?(l.sluit_op&&new Date(l.sluit_op)<new Date()?'gesloten':'open'):l.klaar?'klaar':'concept'} · ${l.aantal_opgelost} opgelost</td><td class="knop"><button class="klein" data-bewerk="${l.nr}">Bewerk</button></td></tr>`).join('')}
   </tbody></table></div>
   <div class="knoppen"><button class="tweede" id="nieuwlv">Nieuwe ronde</button></div>
   <div id="lvform"></div>
