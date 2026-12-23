@@ -185,7 +185,7 @@ label.veld{display:block;margin-top:20px;font-size:15px;color:var(--silver)}
 .teller-groot{font:600 40px/48px Cinzel,serif;color:var(--gold);letter-spacing:.04em;margin:8px 0}
 .klok{font-variant-numeric:tabular-nums;color:var(--silver)}
 .gif{margin:20px auto 0;max-width:360px;border:2px solid var(--ivory);box-shadow:0 0 0 6px var(--ink),0 0 0 7px var(--gold)}
-.gif img{display:block;width:100%;height:auto}
+.gif img,.gif video{display:block;width:100%;height:auto}
 </style>
 <section class="step" id="spel"></section>
 
@@ -504,14 +504,15 @@ function bindLevel(l){
 }
 function wachtHTML(){
   const vo=volgendeOpening(),w=st.wachtkamer||{},gifs=(w.gifs||[]).filter(Boolean);
-  const gif=gifs.length?gifs[Math.floor(Math.random()*gifs.length)]:null;
+  let gif=null;
+  if(gifs.length){const vorige=opslag.get('gxi-laatste-gif');const keus=gifs.length>1?gifs.filter(g=>g!==vorige):gifs;gif=keus[Math.floor(Math.random()*keus.length)];opslag.set('gxi-laatste-gif',gif);}
   const ooit=open().length>0;
   const kop=ooit?'Even geduld, mannen':'Het spel begint';
   const tekst=ooit?(w.tekst||'De Crewppe is aan het cooken op de volgende ronde.'):'Binnenkort openen we de eerste spelronde.';
   const top=st.scorebord.slice(0,3);
   return `<div class="wacht"><p class="rubriek">Wachtkamer</p><h1 class="gxi-h1 kop">${kop}</h1><p class="sub">${esc(tekst)}</p>
   ${vo?`<p class="rubriek" style="color:var(--silver)">${rondeNaam(vo.nr)} opent op ${romDatum(new Date(vo.opent_op))} om ${tijd(new Date(vo.opent_op))} uur</p><p class="teller-groot" id="dagen"></p><p class="klok" id="klok"></p>`:`<p class="rubriek" style="color:var(--silver)">De Crewppe maakt de datum nog bekend</p>`}
-  ${gif?`<div class="gif"><img src="${esc(gif)}" alt="Beeldmateriaal uit de archieven van de Gruppe"></div><p class="klok" style="font-style:italic;margin-top:12px">Geniet ondertussen van hoe hontig dit preike al is.</p>`:''}
+  ${gif?`<div class="gif">${/\.(mp4|webm|mov)$/i.test(gif)?`<video src="${esc(gif)}" autoplay muted loop playsinline aria-label="Beeldmateriaal uit de archieven van de Gruppe"></video>`:`<img src="${esc(gif)}" alt="Beeldmateriaal uit de archieven van de Gruppe">`}</div><p class="klok" style="font-style:italic;margin-top:12px">Geniet ondertussen van hoe hontig dit preike al is.</p>`:''}
   ${ooit&&top.length?`<div class="ruit"><i></i></div><p class="rubriek">Bovenaan het bord</p><p>${top.map(s=>esc(s.naam)).join(' · ')}</p>`:''}</div>`;
 }
 let klokTimer=null;
