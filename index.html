@@ -106,7 +106,6 @@ main{max-width:560px;margin:0 auto;padding:24px 16px 72px}
   <h1 class="gxi-h1 kop">Selecteer je naam</h1>
   <p class="sub">Manneh, welkom in het spel van de Crewppe '27.</p>
   <div class="raster" id="raster"></div>
-  <div class="voet"><button class="link" id="crewlogin">Crewppe-ingang</button></div>
 </section>
 
 <section class="step" id="s1">
@@ -438,13 +437,13 @@ $('door').onclick=async()=>{
 };
 onToon.s5=()=>{$('kaart5').innerHTML=kaartHTML(kz,foto);};
 $('naarspel').onclick=()=>start();
-$('crewlogin').onclick=async()=>{
+$('crewlogin')&&($('crewlogin').onclick=async()=>{
   const c=await dialoog('Crewppe-ingang. Vul je code in.',{invoer:true,ok:'Binnenkomen',annuleer:'Annuleren'});
   if(!c)return;
   const s=await rpc('gxi_status',{p_code:c}).catch(()=>null);
   if(!s||!s.ok){dialoog('Die code kent De Skuur niet.');return;}
   opslag.set('gxi-code',c.toUpperCase());code=c.toUpperCase();start();
-};
+});
 
 /* ================= APP ================= */
 let code=null,st=null,gekozen=null,timer=null;
