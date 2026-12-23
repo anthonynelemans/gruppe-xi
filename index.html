@@ -352,6 +352,7 @@ function toon(id,direct){
   document.querySelectorAll('#tabs button').forEach(b=>b.dataset.tab===id?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   window.scrollTo({top:0});
   onToon[id]&&onToon[id]();
+  if((id==='spel'||id==='stand')&&code&&st)ververs();
 }
 const onToon={};
 
@@ -463,7 +464,7 @@ async function start(){
   if(!st.ok){opslag.del('gxi-code');code=null;$('tabs').hidden=true;toon('s0',true);return;}
   $('tabs').hidden=false;$('tabbeheer').hidden=!st.admin;
   toon(st.admin&&!st.speelt_mee?'beheer':'spel',true);
-  clearInterval(timer);timer=setInterval(ververs,30000);
+  clearInterval(timer);timer=setInterval(ververs,15000);
 }
 async function ververs(){
   const t=document.querySelector('.step.on')?.id;
@@ -471,6 +472,7 @@ async function ververs(){
   if(t==='spel'&&document.activeElement&&document.activeElement.classList.contains('invoer'))return;
   try{const voor=JSON.stringify({...st,nu:0});await laadStatus();if(JSON.stringify({...st,nu:0})===voor)return;onToon[t]();}catch(e){}
 }
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&code&&st)ververs();});
 $('tabs').onclick=e=>{const b=e.target.closest('button[data-tab]');if(b)toon(b.dataset.tab);};
 
 /* ---------- SPEL ---------- */
