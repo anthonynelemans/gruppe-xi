@@ -1,0 +1,15 @@
+# Houdt het Supabase-project wakker (gratis projecten pauzeren na 7 dagen stilte)
+name: Supabase wakker houden
+on:
+  schedule:
+    - cron: "17 9 */3 * *"   # elke 3 dagen om 09:17 UTC
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping
+        run: |
+          curl -sS -X POST "https://fjhkgtvshmqcccxkwqad.supabase.co/rest/v1/rpc/gxi_ping" \
+            -H "apikey: sb_publishable_PoIVMG6xT8MWQYhEkUUBJA_hUMF_kF9" \
+            -H "Content-Type: application/json" -d '{}'

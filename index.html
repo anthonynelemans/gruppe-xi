@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GRVPPE XI</title>
+<meta name="theme-color" content="#111113">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111113'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='18' fill='%23EBC260'%3EXI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111113;--ivory:#F7F1E4;--silver:#E1E0DE;--gold:#EBC260;--heart:#B10E20;--graphite:#484547;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--ivory);font:400 18px/28px "Source Serif 4",Georgia,serif;overflow-x:clip;min-height:100vh}
+.gxi-h1,.gxi-h2,.gxi-merk,.rubriek{font-family:Cinzel,Georgia,serif;font-weight:600;color:var(--gold);margin:0}
+.gxi-h1{font-size:32px;line-height:40px;letter-spacing:.04em}
+.gxi-h2{font-size:24px;line-height:32px;letter-spacing:.03em}
+.gxi-merk{letter-spacing:.06em;text-transform:uppercase}
+.rubriek{font-size:14px;line-height:20px;letter-spacing:.12em;text-transform:uppercase}
+button,input,select,textarea{font:inherit}
+button{font-weight:600;line-height:24px;cursor:pointer}
+.gxi-actie{width:100%;min-height:52px;padding:12px 16px;border:0;border-radius:4px;background:var(--gold);color:var(--ink)}
+.tweede{width:100%;min-height:52px;padding:12px 16px;border:1px solid var(--silver);border-radius:4px;background:transparent;color:var(--ivory)}
+.gxi-actie:disabled{background:var(--graphite);color:var(--silver);cursor:not-allowed}
+:focus-visible{outline:3px solid var(--ink);outline-offset:0;box-shadow:0 0 0 6px var(--ivory)}
+[hidden]{display:none!important}
+@media(min-width:48rem){body{font-size:20px;line-height:30px}.gxi-h1{font-size:48px;line-height:56px}.gxi-h2{font-size:32px;line-height:40px}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--gold);text-align:center;padding:16px;position:sticky;top:0;background:var(--ink);z-index:5}
+header .gxi-merk{font-size:18px}
+main{max-width:560px;margin:0 auto;padding:24px 16px 120px}
+.step{display:none}.step.on{display:block}
+.kop{text-align:center;margin:8px 0}
+.sub{text-align:center;color:var(--silver);margin:0 auto 24px;max-width:30em}
+.knoppen{display:grid;gap:12px;margin-top:24px}
+.melding{display:none;align-items:flex-start;gap:10px;margin-top:16px;padding:12px 16px;background:var(--ivory);color:var(--heart);border-radius:4px;font-size:16px;line-height:24px}
+.melding.on{display:flex}
+.melding::before{content:"♥";font-size:18px;line-height:24px}
+.ruit{display:flex;align-items:center;gap:12px;margin:24px 0;color:var(--gold)}
+.ruit::before,.ruit::after{content:"";flex:1;border-top:1px solid var(--gold);opacity:.6}
+.ruit i{width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+.laden{text-align:center;color:var(--silver);padding:48px 0;font-style:italic}
+.wapen{display:block;width:min(260px,70vw);min-width:180px;height:auto;margin:12px auto 0;padding:5%}
+</style>
+<header><span class="gxi-merk">Grvppe XI</span></header>
+
+<main id="main">
+<p class="laden" id="laden">De Crewppe zoekt de sleutel van De Skuur…</p>
+
+<!-- ============ WELKOM ============ -->
+<style>
+.raster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(min-width:640px){.raster{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mini{position:relative;background:var(--ivory);color:var(--ink);border:2px solid var(--ink);box-shadow:0 0 0 1px var(--gold) inset,0 0 0 4px var(--ivory) inset,0 0 0 5px var(--gold) inset;border-radius:0;padding:12px 6px 10px;min-height:48px;text-align:center;width:100%}
+.mini .i{position:absolute;top:8px;left:9px;font:600 12px/1 Cinzel,serif;color:var(--heart);text-align:center}
+.mini .i::after{content:"♥";display:block;font-size:12px;margin-top:1px}
+.ov{border-radius:50%;border:1.5px solid var(--ink);box-shadow:0 0 0 1px var(--gold) inset;background:var(--ink) repeating-linear-gradient(35deg,rgb(247 241 228/.08) 0 1px,transparent 1px 6px);display:grid;place-items:center;overflow:hidden;font-family:Cinzel,serif;font-weight:600;color:var(--gold)}
+.ov img{width:100%;height:100%;object-fit:cover}
+.mini .ov{width:62%;aspect-ratio:366/444;margin:14px auto 6px;font-size:22px}
+.mini .b{display:block;font:600 15px/20px Cinzel,serif;letter-spacing:.02em;overflow-wrap:anywhere}
+.mini .s{position:absolute;inset:auto 0 46% 0;margin:auto;width:max-content;max-width:90%;transform:rotate(-12deg);border:2px solid var(--heart);color:var(--heart);background:var(--ivory);font:600 13px/18px Cinzel,serif;letter-spacing:.08em;padding:1px 6px}
+.mini.uit .ov{opacity:.55}
+@media(max-width:340px){.raster{gap:8px}.mini .b{font-size:13px}}
+.kaart{width:min(300px,84vw);aspect-ratio:5/7;margin:0 auto;background:var(--ivory);color:var(--ink);border:2px solid var(--ink);box-shadow:0 0 0 6px var(--ivory) inset,0 0 0 7px var(--gold) inset;position:relative;display:flex;flex-direction:column;align-items:center;padding:10% 8% 8%}
+.kaart .merk{font:600 12px/1 Cinzel,serif;letter-spacing:.16em;text-transform:uppercase;padding-bottom:8px;border-bottom:1px solid var(--gold);width:64%;text-align:center}
+.kaart .idx{position:absolute;font:600 17px/1 Cinzel,serif;color:var(--heart);text-align:center}
+.kaart .idx::after{content:"♥";display:block;font-size:18px;margin-top:2px}
+.kaart .idx.a{top:16px;left:16px}.kaart .idx.z{bottom:16px;right:16px;transform:rotate(180deg)}
+.kaart .ov{width:51%;aspect-ratio:366/444;margin:7% 0 5%;border-width:2px;box-shadow:0 0 0 2px var(--ivory) inset,0 0 0 4px var(--gold) inset;font-size:52px}
+.kaart .vn{font-size:15px;line-height:20px;color:var(--graphite)}
+.kaart .bn{font:600 30px/36px Cinzel,serif;letter-spacing:.02em;text-align:center}
+.kaart .al{font-size:15px;line-height:20px;color:var(--heart);text-align:center;min-height:20px}
+.arena{position:relative;height:240px;margin-top:8px;border:1px dashed rgb(225 224 222/.45);border-radius:12px;touch-action:manipulation}
+.arena button{position:absolute;top:50%;width:132px;min-height:52px;border-radius:4px;transform:translate(-50%,-50%)}
+#jot{left:27%;background:var(--gold);color:var(--ink);border:0;transform:translate(-50%,-50%) scale(var(--s,1));transition:transform .25s ease}
+#neut{left:73%;background:transparent;color:var(--ivory);border:1px solid var(--silver);transition:left .18s ease,top .18s ease}
+#neut.jot{background:var(--gold);color:var(--ink);border:0}
+.teller{text-align:center;font-size:14px;line-height:20px;color:var(--silver);margin-top:8px;min-height:20px}
+.plaag{text-align:center;font-style:italic;color:var(--ivory);min-height:28px;margin-top:16px}
+.zegelvak{position:relative;width:148px;margin:8px auto 0}
+.zegel{width:148px;height:148px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;text-align:center;box-shadow:0 0 0 6px var(--ink) inset,0 0 0 7px var(--gold) inset;transform:rotate(-8deg)}
+.zegel b{display:block;font:700 26px/1 Cinzel,serif;letter-spacing:.04em;margin:4px 0}
+.zegel small{font:600 11px/1 Cinzel,serif;letter-spacing:.14em}
+.indruk{position:absolute;inset:0;border-radius:50%;border:3px solid var(--gold);opacity:0;pointer-events:none}
+.akte{margin:24px 0 0;padding:20px;background:var(--ivory);color:var(--ink);border:2px solid var(--ink);box-shadow:0 0 0 6px var(--ivory) inset,0 0 0 7px var(--gold) inset}
+.akte p{margin:0;font-style:italic;font-size:19px;line-height:29px;padding:4px}
+.akte .noot{font-style:normal;font-size:15px;line-height:22px;color:var(--graphite);margin-top:12px}
+.vink{display:flex;gap:12px;align-items:flex-start;margin-top:20px;cursor:pointer;min-height:48px}
+.vink input{width:24px;height:24px;margin-top:2px;accent-color:#EBC260;flex:none}
+.voet{border-top:1px solid rgb(225 224 222/.3);margin-top:48px;padding-top:16px;text-align:center}
+.link{background:none;border:0;color:var(--silver);text-decoration:underline;font-weight:400;font-size:15px;min-height:48px;padding:0 12px}
+</style>
+
+<section class="step" id="s0">
+  <img class="wapen" src="wapen.png" alt="Wapen van GRUPPE XI" width="720" height="887">
+  <h1 class="gxi-h1 kop">Selecteer je naam</h1>
+  <p class="sub">Manneh, welkom in het spel van de Crewppe '27.</p>
+  <div class="raster" id="raster"></div>
+  <div class="voet"><button class="link" id="crewlogin">Crewppe-ingang</button></div>
+</section>
+
+<section class="step" id="s1">
+  <p class="rubriek" style="text-align:center">Ledenregister</p>
+  <h1 class="gxi-h1 kop" id="vraag1">Zijt gij …?</h1>
+  <p class="sub">Gaan we gek doen!?</p>
+  <div class="kaart" id="kaart1"></div>
+  <div class="knoppen">
+    <button class="gxi-actie" id="ja1">Jot, dat ben ik</button>
+    <button class="tweede" id="nee1">Neut, ik ben iemand anders</button>
+  </div>
+</section>
+
+<section class="step" id="s2">
+  <p class="rubriek" style="text-align:center">Portret</p>
+  <h1 class="gxi-h1 kop">Profielfoto</h1>
+  <p class="sub">Beeldmateriaal gaarne! Eén foto, en die prijkt vanaf nu op je kaart, op het scorebord en wie weet waar nog meer…</p>
+  <div class="kaart" id="kaart2"></div>
+  <div class="knoppen" id="fotoknoppen">
+    <button class="gxi-actie" id="maak">Maak foto</button>
+    <input id="cam" type="file" accept="image/*" capture="user" hidden>
+  </div>
+  <div class="knoppen" id="fotoklaar" hidden>
+    <button class="gxi-actie" id="ditbenik">Dit ben ik</button>
+    <button class="tweede" id="opnieuw">Opnieuw</button>
+  </div>
+  <p class="melding" id="m2" role="status"></p>
+</section>
+
+<section class="step" id="s3">
+  <p class="rubriek" style="text-align:center">De vraag der vragen</p>
+  <h1 class="gxi-h1 kop">Bende hontig?</h1>
+  <p class="sub">De Crewppe '27 vraagt plechtig: zijt gij hontig voor het Gruppe XI Weekend? Jot of neut.</p>
+  <div class="arena" id="arena"><button id="jot">Jot</button><button id="neut">Neut</button></div>
+  <p class="plaag" id="m3" aria-live="polite"></p>
+  <p class="teller" id="teller"></p>
+</section>
+
+<section class="step" id="s4">
+  <div class="zegelvak"><span class="indruk" id="indruk"></span><div class="zegel" id="zegel"><div><small>GRVPPE XI</small><b>HONTIG</b><small>MMXXVII</small></div></div></div>
+  <h1 class="gxi-h1 kop">Genoteerd</h1>
+  <p class="sub">De Crewppe '27 neemt kennis van de volgende verklaring.</p>
+  <div class="akte"><p id="verklaring"></p><p class="noot" id="pogingen"></p></div>
+  <label class="vink"><input type="checkbox" id="bevestig"> Ik bevestig deze verklaring. Wie dit later ontkent, is cooked.</label>
+  <div class="knoppen"><button class="gxi-actie" id="door" disabled>Bevestigen en doorgaan</button></div>
+  <p class="melding" id="m4" role="status"></p>
+</section>
+
+<section class="step" id="s5">
+  <p class="rubriek" style="text-align:center">Ingeschreven</p>
+  <h1 class="gxi-h1 kop">Welkom!</h1>
+  <p class="sub">Je kaart is gedrukt. Met de intrede van het nieuwe jaar opent Level I.</p>
+  <div class="kaart" id="kaart5"></div>
+  <div class="ruit"><i></i></div>
+  <p style="text-align:center;margin:0">Hoogachtend,<br><span class="gxi-merk" style="color:var(--gold)">Crewppe '27</span></p>
+  <div class="knoppen"><button class="gxi-actie" id="naarspel">Naar het spel</button></div>
+</section>
+
+<!-- ============ SPEL ============ -->
+<style>
+.paneel{background:#1a1a1d;border:1px solid rgb(225 224 222/.18);border-radius:12px;padding:20px}
+.lvkop{margin:4px 0 12px}
+.intro{color:var(--ivory);white-space:pre-line}
+.media{margin:16px 0;border-radius:4px;overflow:hidden;background:#000}
+.media img,.media video{display:block;width:100%;height:auto}
+label.veld{display:block;margin-top:20px;font-size:15px;color:var(--silver)}
+.invoer{width:100%;min-height:52px;margin-top:6px;padding:12px 14px;border-radius:4px;border:1px solid var(--silver);background:var(--ivory);color:var(--ink);font-size:18px}
+.opties{display:grid;gap:10px;margin-top:16px}
+.optie{min-height:52px;text-align:left;padding:12px 16px;border-radius:4px;border:1px solid var(--silver);background:transparent;color:var(--ivory);font-weight:400}
+.optie[aria-pressed=true]{background:var(--ivory);color:var(--ink);border-color:var(--gold)}
+.goed{margin-top:16px;padding:16px;border-radius:4px;border:1px solid var(--gold);color:var(--gold)}
+.goed p{margin:6px 0 0;color:var(--ivory)}
+.lijst{list-style:none;margin:24px 0 0;padding:0}
+.lijst li{display:flex;align-items:center;gap:12px;min-height:56px;border-top:1px solid rgb(225 224 222/.18)}
+.lijst li button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;flex:1;min-height:56px}
+.lijst .nr{font:600 16px/1 Cinzel,serif;color:var(--gold);width:44px;text-align:center;flex:none}
+.lijst .st{margin-left:auto;font-size:14px;color:var(--silver)}
+.lijst .st.ok{color:var(--gold)}
+.wacht{text-align:center}
+.teller-groot{font:600 40px/48px Cinzel,serif;color:var(--gold);letter-spacing:.04em;margin:8px 0}
+.klok{font-variant-numeric:tabular-nums;color:var(--silver)}
+.gif{margin:20px auto 0;max-width:360px;border:2px solid var(--ivory);box-shadow:0 0 0 6px var(--ink),0 0 0 7px var(--gold)}
+.gif img{display:block;width:100%;height:auto}
+</style>
+<section class="step" id="spel"></section>
+
+<!-- ============ STAND ============ -->
+<style>
+.bord{background:var(--ink);border:2px solid var(--silver);box-shadow:0 0 0 4px var(--ink),0 0 0 5px rgb(225 224 222/.5);padding:8px 0;margin-top:16px}
+.bord table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.bord th{font:600 12px/16px Cinzel,serif;letter-spacing:.1em;color:var(--silver);text-transform:uppercase;padding:8px;text-align:left;border-bottom:1px solid rgb(225 224 222/.4)}
+.bord td{padding:6px 8px;height:56px;border-bottom:1px dashed rgb(225 224 222/.2)}
+.bord .r{text-align:right}
+.bord td.rest{color:var(--gold);font-weight:600;font-size:20px;text-align:right}
+.bord tr.ik td{background:rgb(235 194 96/.08)}
+.wie{display:flex;align-items:center;gap:10px}
+.bol{width:36px;height:44px;flex:none;font-size:15px}
+.bull{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid var(--gold);box-shadow:0 0 0 3px var(--ink),0 0 0 4px var(--gold);vertical-align:middle;margin-right:10px}
+</style>
+<section class="step" id="stand"></section>
+
+<!-- ============ REGISTER ============ -->
+<section class="step" id="register"></section>
+
+<!-- ============ BEHEER ============ -->
+<style>
+.bh h2{margin-top:32px}
+.bh table{width:100%;border-collapse:collapse;font-size:15px;line-height:20px}
+.bh td,.bh th{padding:8px 6px;border-bottom:1px solid rgb(225 224 222/.18);text-align:left;vertical-align:middle}
+.bh th{color:var(--silver);font-weight:600}
+.klein{min-height:40px;padding:6px 10px;border-radius:4px;border:1px solid var(--silver);background:transparent;color:var(--ivory);font-size:14px}
+.klein.goud{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.form{display:grid;gap:12px;margin-top:12px}
+.form label{display:grid;gap:4px;font-size:14px;color:var(--silver)}
+.form input,.form select,.form textarea{min-height:44px;padding:8px 10px;border-radius:4px;border:1px solid var(--silver);background:var(--ivory);color:var(--ink);font-size:16px}
+.form textarea{min-height:88px}
+.rij{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.vinkje{display:flex!important;gap:8px;align-items:center;grid-template-columns:none!important}
+.vinkje input{min-height:auto;width:22px;height:22px}
+.scroll{overflow-x:auto}
+</style>
+<section class="step" id="beheer"></section>
+
+</main>
+
+<!-- tabs -->
+<style>
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--ink);border-top:1px solid var(--gold);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav.tabs div{display:flex;width:100%;max-width:560px}
+nav.tabs button{flex:1;min-height:60px;background:none;border:0;color:var(--silver);font:600 13px/16px Cinzel,serif;letter-spacing:.1em;text-transform:uppercase}
+nav.tabs button[aria-current=page]{color:var(--gold);box-shadow:inset 0 2px 0 var(--gold)}
+</style>
+<nav class="tabs" id="tabs" hidden><div>
+  <button data-tab="spel">Spel</button><button data-tab="stand">Stand</button><button data-tab="register">Register</button><button data-tab="beheer" id="tabbeheer" hidden>Beheer</button>
+</div></nav>
+
+<!-- dialoog -->
+<style>
+.dlg{position:fixed;inset:0;background:rgb(17 17 19/.8);display:grid;place-items:center;padding:16px;z-index:10}
+.dlgp{width:min(420px,100%);background:var(--ivory);color:var(--ink);border:2px solid var(--ink);box-shadow:0 0 0 6px var(--ivory) inset,0 0 0 7px var(--gold) inset;padding:28px 24px 24px;text-align:center}
+.dlgp .h{display:block;color:var(--heart);font-size:28px;line-height:1}
+.dlgp p{margin:12px 0 20px;font-size:18px;line-height:28px;white-space:pre-line}
+.dlgp input{width:100%;min-height:52px;margin-bottom:16px;padding:10px 12px;border:1px solid var(--graphite);border-radius:4px;font-size:18px;text-transform:uppercase;text-align:center;letter-spacing:.2em}
+.dlgp .knoppen{margin-top:0}
+.dlgp .tweede{color:var(--ink);border-color:var(--graphite)}
+</style>
+<div class="dlg" id="dlg" hidden role="alertdialog" aria-modal="true" aria-labelledby="dlgt">
+  <div class="dlgp"><span class="h" aria-hidden="true">♥</span><p id="dlgt"></p><input id="dlgin" hidden autocomplete="off" aria-label="Code"><div class="knoppen"><button class="gxi-actie" id="dlgok">Begrepen</button><button class="tweede" id="dlgnee" hidden>Annuleren</button></div></div>
+</div>
+
+<!-- overgangen -->
+<style>
+.step.on>*:not(.wapen){animation:binnen .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms + var(--na,0ms))}
+#s4.on>*:not(.zegelvak){--na:800ms}
+#s4.on>.zegelvak{animation:none}
+.step.uit{animation:buiten .22s ease-in both}
+@keyframes binnen{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes buiten{to{opacity:0;transform:translateY(-10px)}}
+.kaart.draai{animation:draai .7s cubic-bezier(.2,.8,.2,1) both .15s}
+@keyframes draai{from{opacity:0;transform:perspective(900px) rotateY(-100deg) scale(.85)}to{opacity:1;transform:perspective(900px) rotateY(0) scale(1)}}
+.ov img.nieuw{animation:ontwikkel 1.4s ease-out both}
+@keyframes ontwikkel{from{opacity:0;filter:brightness(2.2) blur(6px)}60%{opacity:1}to{opacity:1;filter:none}}
+.mini.gekozen{animation:kies .28s ease-in both}
+@keyframes kies{to{transform:scale(1.08)}}
+.dlg:not([hidden]){animation:vervaag .2s ease-out both}
+.dlg:not([hidden]) .dlgp{animation:opkomst .35s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes vervaag{from{opacity:0}}
+@keyframes opkomst{from{opacity:0;transform:scale(.9) translateY(10px)}}
+.mini .s{animation:stempel .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stempel{from{opacity:0;transform:rotate(-30deg) scale(2)}}
+.zegel.bam{animation:bam 1s ease-in both}
+@keyframes bam{0%{transform:translateY(-40px) rotate(-30deg) scale(3);opacity:0}40%{transform:translateY(-24px) rotate(-18deg) scale(1.9);opacity:.85;animation-timing-function:cubic-bezier(.6,0,.9,.4)}68%{transform:rotate(-6deg) scale(.9);opacity:1;animation-timing-function:ease-out}80%{transform:rotate(-9deg) scale(1.05)}90%{transform:rotate(-7.5deg) scale(.99)}100%{transform:rotate(-8deg) scale(1)}}
+.indruk.bam{animation:indruk .7s ease-out .68s}
+@keyframes indruk{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+.schud{animation:schud .3s ease-out .68s}
+@keyframes schud{0%,100%{transform:none}25%{transform:translateY(3px)}50%{transform:translateY(-2px)}75%{transform:translateY(1px)}}
+.goed{animation:opkomst .4s cubic-bezier(.2,1.3,.4,1) both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<script>
+{
+const SB='https://fjhkgtvshmqcccxkwqad.supabase.co',KEY='sb_publishable_PoIVMG6xT8MWQYhEkUUBJA_hUMF_kF9';
+async function rpc(fn,args={}){
+  const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});
+  const j=await r.json().catch(()=>null);
+  if(!r.ok)throw new Error((j&&j.message)||'Verbinding mislukt');
+  return j;
+}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const opslag={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const rustig=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ROM=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+const rom=n=>{let s='';for(const[v,t]of ROM)while(n>=v){s+=t;n-=v}return s||'–'};
+const lvnr=n=>n===0?'0':rom(n);
+const romDatum=d=>`${rom(d.getDate())} · ${rom(d.getMonth()+1)} · ${rom(d.getFullYear())}`;
+const tijd=d=>d.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'}).replace(':','.');
+
+/* ---------- dialoog ---------- */
+let dlgKlaar=null;
+function dialoog(t,{invoer=false,ok='Begrepen',annuleer=null}={}){
+  $('dlgt').textContent=t;$('dlgin').hidden=!invoer;$('dlgin').value='';
+  $('dlgok').textContent=ok;$('dlgnee').hidden=!annuleer;if(annuleer)$('dlgnee').textContent=annuleer;
+  $('dlg').hidden=false;(invoer?$('dlgin'):$('dlgok')).focus();
+  return new Promise(r=>dlgKlaar=r);
+}
+function sluit(w){$('dlg').hidden=true;dlgKlaar&&dlgKlaar(w);dlgKlaar=null;}
+$('dlgok').onclick=()=>sluit($('dlgin').hidden?true:$('dlgin').value.trim());
+$('dlgnee').onclick=()=>sluit(false);
+$('dlg').onclick=e=>{if(e.target.id==='dlg')sluit(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dlg').hidden)sluit(false);if(e.key==='Enter'&&!$('dlg').hidden&&document.activeElement===$('dlgin'))$('dlgok').click();});
+
+/* ---------- schermen ---------- */
+let bezig=false;
+function toon(id,direct){
+  const nu=document.querySelector('.step.on');
+  if(!direct&&nu&&nu.id!==id&&!rustig()){
+    if(bezig)return;bezig=true;nu.classList.add('uit');
+    setTimeout(()=>{nu.classList.remove('uit');bezig=false;toon(id,true)},220);return;
+  }
+  $('laden').hidden=true;
+  document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',s.id===id));
+  [...$(id).children].forEach((c,i)=>c.style.setProperty('--i',i));
+  document.querySelectorAll('#tabs button').forEach(b=>b.dataset.tab===id?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  window.scrollTo({top:0});
+  onToon[id]&&onToon[id]();
+}
+const onToon={};
+
+/* ================= WELKOM ================= */
+let kaarten=[],kz=null,foto=null,pogingen=0,volNaam='';
+function kaartHTML(p,f){
+  return `<span class="idx a">${esc(p.nr)}</span><span class="idx z">${esc(p.nr)}</span>
+  <div class="merk">Grvppe XI</div>
+  <div class="ov">${f?`<img src="${f}" alt="Profielfoto van ${esc(p.bijnaam)}">`:esc((p.voornaam||'?')[0])}</div>
+  <div class="vn">${esc(p.voornaam)}</div><div class="bn">${esc(p.bijnaam)}</div>
+  <div class="al">${p.aliassen&&p.aliassen.length?'alias '+esc(p.aliassen.join(', ')):''}</div>`;
+}
+function miniHTML(p,klikbaar=true){
+  const uit=p.crew||p.bezet;
+  return `<button class="mini${uit?' uit':''}" data-nr="${esc(p.nr)}" aria-label="${esc(p.nr)}, ${esc(p.bijnaam)}${p.crew?', Crewppe':p.bezet?', bezet':''}"><span class="i">${esc(p.nr)}</span><span class="ov">${p.foto?`<img src="${p.foto}" alt="">`:esc((p.voornaam||'?')[0])}</span><span class="b">${esc(p.bijnaam)}</span>${klikbaar?(p.crew?'<span class="s">Crewppe</span>':p.bezet?'<span class="s">Bezet</span>':''):''}</button>`;
+}
+async function laadKaarten(){kaarten=await rpc('gxi_kaarten');$('raster').innerHTML=kaarten.map(p=>miniHTML(p)).join('');}
+onToon.s0=()=>laadKaarten().catch(()=>{});
+$('raster').onclick=async e=>{
+  const b=e.target.closest('.mini');if(!b)return;
+  const p=kaarten.find(k=>k.nr===b.dataset.nr);if(!p)return;
+  if(p.crew){dialoog(`${p.bijnaam} zit in de Crewppe '27 en speelt niet mee.`);return;}
+  if(p.bezet){dialoog(`Deze kaart is al geclaimd door ${p.bijnaam}. Gij bent ${p.bijnaam} niet. Is dit toch jouw kaart? Vraag de Crewppe om een reset.`);return;}
+  kz=p;foto=null;b.classList.add('gekozen');setTimeout(()=>toon('s1'),260);
+};
+onToon.s1=()=>{$('vraag1').textContent=`Zijt gij ${kz.bijnaam}?`;const k=$('kaart1');k.innerHTML=kaartHTML(kz,null);k.classList.remove('draai');void k.offsetWidth;k.classList.add('draai');};
+$('ja1').onclick=()=>toon('s2');
+$('nee1').onclick=()=>toon('s0');
+onToon.s2=()=>{$('kaart2').innerHTML=kaartHTML(kz,foto);$('fotoknoppen').hidden=!!foto;$('fotoklaar').hidden=!foto;melding('m2','');};
+function melding(id,t){const m=$(id);m.textContent=t;m.classList.toggle('on',!!t);}
+$('maak').onclick=()=>$('cam').click();
+$('cam').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const url=URL.createObjectURL(f),img=new Image();img.src=url;await img.decode();
+    const W=366,H=444,c=document.createElement('canvas');c.width=W;c.height=H;
+    const x=c.getContext('2d'),r=W/H,iw=img.naturalWidth,ih=img.naturalHeight;
+    let sw=iw,sh=iw/r;if(sh>ih){sh=ih;sw=ih*r;}
+    x.drawImage(img,(iw-sw)/2,(ih-sh)/2.4,sw,sh,0,0,W,H);
+    const d=x.getImageData(0,0,W,H),a=d.data;
+    for(let i=0;i<a.length;i+=4){const g=.299*a[i]+.587*a[i+1]+.114*a[i+2];a[i]=a[i+1]=a[i+2]=g;}
+    x.putImageData(d,0,0);foto=c.toDataURL('image/jpeg',.82);URL.revokeObjectURL(url);
+    onToon.s2();const im=document.querySelector('#kaart2 .ov img');im&&im.classList.add('nieuw');
+  }catch(err){melding('m2','Deze foto kon niet worden gelezen. Probeer het nog eens.');}
+  e.target.value='';
+};
+$('opnieuw').onclick=()=>{foto=null;onToon.s2();$('cam').click();};
+$('ditbenik').onclick=()=>toon('s3');
+
+const plagen=['Neut? Dat woord kennen wij niet.','De Crewppe heeft neut afgeschaft.','Neut is cooked.','Gij bent hontig.','Goed dan. Neut is voortaan ook jot.'];
+const arena=$('arena'),neut=$('neut'),jot=$('jot');let neutJot=false,laatst=0;
+onToon.s3=()=>{pogingen=0;neutJot=false;neut.textContent='Neut';neut.classList.remove('jot');neut.style.left='73%';neut.style.top='50%';jot.style.setProperty('--s',1);$('m3').textContent='';$('teller').textContent='';};
+function ontwijk(ev){
+  if(neutJot)return;ev?.preventDefault?.();
+  if(Date.now()-laatst<350)return;laatst=Date.now();pogingen++;
+  const r=arena.getBoundingClientRect(),b=neut.getBoundingClientRect();
+  const px=ev&&ev.clientX?ev.clientX-r.left:b.left-r.left+b.width/2,py=ev&&ev.clientY?ev.clientY-r.top:b.top-r.top+b.height/2;
+  const mx=b.width/2+8,my=b.height/2+8;let nx,ny,t=0;
+  do{nx=mx+Math.random()*(r.width-2*mx);ny=my+Math.random()*(r.height-2*my);t++;}
+  while(t<50&&(Math.hypot(nx-px,ny-py)<Math.min(r.width,280)*.45||(Math.abs(nx-r.width*.27)<140&&Math.abs(ny-r.height/2)<60)));
+  neut.style.left=nx+'px';neut.style.top=ny+'px';jot.style.setProperty('--s',Math.min(1+pogingen*.08,1.45));
+  $('m3').textContent=plagen[Math.min(pogingen-1,plagen.length-1)];$('teller').textContent=`Pogingen tot neut: ${pogingen}`;
+  if(pogingen>=plagen.length){neutJot=true;neut.textContent='Jot';neut.classList.add('jot');}
+}
+neut.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')ontwijk(e)});
+neut.addEventListener('pointerdown',e=>{if(!neutJot)ontwijk(e)});
+neut.addEventListener('keydown',e=>{if(!neutJot&&(e.key==='Enter'||e.key===' '))ontwijk(e)});
+neut.addEventListener('click',e=>{if(neutJot)naarVerklaring();else ontwijk(e)});
+jot.onclick=()=>naarVerklaring();
+async function naarVerklaring(){
+  try{const v=await rpc('gxi_verklaring',{p_nr:kz.nr});if(!v.ok){await dialoog(v.bericht);toon('s0');return;}volNaam=v.volledige_naam;toon('s4');}
+  catch(e){dialoog('Geen verbinding met De Skuur. Probeer het zo nog eens.');}
+}
+onToon.s4=()=>{
+  $('verklaring').textContent=`Ik, ${volNaam}, vulgo ${kz.bijnaam}, verklaar plechtig hontig te zijn voor het Gruppe XI Weekend MMXXVII.`;
+  $('pogingen').textContent=pogingen?`Pogingen om neut aan te klikken: ${pogingen}. Dit is genoteerd en kan tegen je worden gebruikt.`:'Zonder enige aarzeling. De Crewppe is ontroerd.';
+  $('bevestig').checked=false;$('door').disabled=true;melding('m4','');
+  const z=$('zegel'),r=$('indruk'),m=$('main');
+  [z,r].forEach(e=>{e.classList.remove('bam');void e.offsetWidth;e.classList.add('bam')});
+  m.classList.remove('schud');void m.offsetWidth;m.classList.add('schud');
+  setTimeout(()=>{try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}},680);
+};
+$('bevestig').onchange=e=>{$('door').disabled=!e.target.checked};
+$('door').onclick=async()=>{
+  $('door').disabled=true;
+  try{
+    const c=await rpc('gxi_claim',{p_nr:kz.nr,p_foto:foto,p_pogingen:pogingen});
+    if(!c.ok){melding('m4',c.bericht);$('door').disabled=false;return;}
+    opslag.set('gxi-code',c.code);code=c.code;toon('s5');
+  }catch(e){melding('m4','Geen verbinding met De Skuur. Probeer het zo nog eens.');$('door').disabled=false;}
+};
+onToon.s5=()=>{$('kaart5').innerHTML=kaartHTML(kz,foto);};
+$('naarspel').onclick=()=>start();
+$('crewlogin').onclick=async()=>{
+  const c=await dialoog('Crewppe-ingang. Vul je code in.',{invoer:true,ok:'Binnenkomen',annuleer:'Annuleren'});
+  if(!c)return;
+  const s=await rpc('gxi_status',{p_code:c}).catch(()=>null);
+  if(!s||!s.ok){dialoog('Die code kent De Skuur niet.');return;}
+  opslag.set('gxi-code',c.toUpperCase());code=c.toUpperCase();start();
+};
+
+/* ================= APP ================= */
+let code=null,st=null,gekozen=null,timer=null;
+async function laadStatus(){st=await rpc('gxi_status',{p_code:code});return st;}
+async function start(){
+  code=opslag.get('gxi-code');
+  if(!code){$('tabs').hidden=true;toon('s0',true);return;}
+  try{await laadStatus();}catch(e){$('laden').textContent='Geen verbinding met De Skuur. Ververs de pagina over een ogenblik.';return;}
+  if(!st.ok){opslag.del('gxi-code');code=null;$('tabs').hidden=true;toon('s0',true);return;}
+  $('tabs').hidden=false;$('tabbeheer').hidden=!st.admin;
+  toon(st.admin&&!st.speelt_mee?'beheer':'spel',true);
+  clearInterval(timer);timer=setInterval(ververs,30000);
+}
+async function ververs(){
+  const t=document.querySelector('.step.on')?.id;
+  if(!['spel','stand'].includes(t))return;
+  if(t==='spel'&&document.activeElement&&document.activeElement.classList.contains('invoer'))return;
+  try{await laadStatus();onToon[t]();}catch(e){}
+}
+$('tabs').onclick=e=>{const b=e.target.closest('button[data-tab]');if(b)toon(b.dataset.tab);};
+
+/* ---------- SPEL ---------- */
+const open=()=>st.levels.filter(l=>l.open);
+function volgendeOpening(){
+  const nu=new Date(st.nu);
+  return st.levels.filter(l=>!l.open&&l.opent_op&&new Date(l.opent_op)>nu).sort((a,b)=>new Date(a.opent_op)-new Date(b.opent_op))[0];
+}
+onToon.spel=()=>{
+  const el=$('spel'),op=open(),onopgelost=op.filter(l=>!l.opgelost&&l.soort!=='info');
+  let lv=gekozen!=null?op.find(l=>l.nr===gekozen):null;
+  if(!lv)lv=onopgelost[onopgelost.length-1]||null;
+  const lijst=op.length?`<div class="ruit"><i></i></div><p class="rubriek">Alle levels</p><ul class="lijst">${op.slice().reverse().map(l=>`<li><button data-lv="${l.nr}"><span class="nr">${lvnr(l.nr)}</span><span>${esc(l.titel)}</span><span class="st${l.opgelost||l.soort==='info'?' ok':''}">${l.soort==='info'?'gelezen':l.opgelost?'opgelost · '+l.mijn_punten+' pt':'open'}</span></button></li>`).join('')}</ul>`:'';
+  el.innerHTML=(lv?levelHTML(lv):wachtHTML())+lijst;
+  if(lv)bindLevel(lv);else startKlok();
+  el.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{gekozen=+b.dataset.lv;onToon.spel();window.scrollTo({top:0,behavior:rustig()?'auto':'smooth'})});
+  [...el.children].forEach((c,i)=>c.style.setProperty('--i',i));
+};
+function mediaHTML(l){
+  if(!l.media_url)return'';
+  return `<div class="media">${(l.media_type||'').startsWith('video')?`<video src="${esc(l.media_url)}" controls playsinline></video>`:`<img src="${esc(l.media_url)}" alt="Beeld bij level ${lvnr(l.nr)}">`}</div>`;
+}
+function levelHTML(l){
+  const n=lvnr(l.nr);
+  let invul='';
+  if(l.soort==='info'){invul=l.onthulling?`<div class="goed">♥ Mededeling<p>${esc(l.onthulling)}</p></div>`:'';}
+  else if(l.opgelost){invul=`<div class="goed">♥ Opgelost · ${l.mijn_punten} punten${l.onthulling?`<p>${esc(l.onthulling)}</p>`:''}</div>`;}
+  else if(l.soort==='meerkeuze'&&Array.isArray(l.opties)){invul=`<div class="opties" role="group" aria-label="Kies een antwoord">${l.opties.map(o=>`<button class="optie" aria-pressed="false">${esc(o)}</button>`).join('')}</div><div class="knoppen"><button class="gxi-actie" id="dien" disabled>Dien antwoord in</button></div><p class="melding" id="mlv" role="status"></p>`;}
+  else{invul=`<label class="veld" for="antw">Jouw antwoord</label><input class="invoer" id="antw" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="knoppen"><button class="gxi-actie" id="dien">Dien antwoord in</button></div><p class="melding" id="mlv" role="status"></p>`;}
+  return `<div class="paneel"><p class="rubriek">Level ${n}</p><h1 class="gxi-h1 lvkop">${esc(l.titel)}</h1>${l.intro?`<p class="intro">${esc(l.intro)}</p>`:''}${mediaHTML(l)}${l.vraag?`<p class="intro"><strong>${esc(l.vraag)}</strong></p>`:''}<div id="invul">${invul}</div><p class="klok" style="font-size:14px;margin:12px 0 0">${l.aantal_opgelost} van de tien hebben dit level opgelost.</p></div>`;
+}
+function bindLevel(l){
+  if(l.opgelost||l.soort==='info')return;
+  let keuze=null;
+  document.querySelectorAll('.optie').forEach(b=>b.onclick=()=>{document.querySelectorAll('.optie').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');keuze=b.textContent;$('dien').disabled=false;});
+  const dien=async()=>{
+    const a=l.soort==='meerkeuze'?keuze:$('antw').value.trim();
+    if(!a){melding('mlv','Vul eerst een antwoord in.');return;}
+    $('dien').disabled=true;
+    try{
+      const r=await rpc('gxi_antwoord',{p_code:code,p_nr:l.nr,p_antwoord:a});
+      if(!r.ok){melding('mlv',r.bericht);$('dien').disabled=false;return;}
+      if(!r.goed){melding('mlv',`Mis. Dat was poging ${r.fout}. De Crewppe grinnikt.`);$('dien').disabled=false;if($('antw')){$('antw').select();}return;}
+      await laadStatus();gekozen=l.nr;onToon.spel();
+      const extra=r.positie<=3?` Als ${['eerste','tweede','derde'][r.positie-1]} binnen: +${r.bonus} bonus.`:'';
+      dialoog(`Gratuliere! Goed antwoord. ${r.punten} punten.${extra}`);
+    }catch(e){melding('mlv','Geen verbinding met De Skuur. Probeer het zo nog eens.');$('dien').disabled=false;}
+  };
+  $('dien').onclick=dien;
+  $('antw')&&$('antw').addEventListener('keydown',e=>{if(e.key==='Enter')dien()});
+}
+function wachtHTML(){
+  const vo=volgendeOpening(),w=st.wachtkamer||{},gifs=(w.gifs||[]).filter(Boolean);
+  const gif=gifs.length?gifs[Math.floor(Math.random()*gifs.length)]:null;
+  const ooit=open().length>0;
+  const kop=ooit?'Even geduld, mannen':'Het spel begint';
+  const tekst=ooit?(w.tekst||'De Crewppe is aan het cooken op het volgende level.'):'Met de intrede van het nieuwe jaar opent Level I.';
+  const top=st.scorebord.slice(0,3);
+  return `<div class="wacht"><p class="rubriek">Wachtkamer</p><h1 class="gxi-h1 kop">${kop}</h1><p class="sub">${esc(tekst)}</p>
+  ${vo?`<p class="rubriek" style="color:var(--silver)">Level ${rom(vo.nr)} opent op ${romDatum(new Date(vo.opent_op))} om ${tijd(new Date(vo.opent_op))} uur</p><p class="teller-groot" id="dagen"></p><p class="klok" id="klok"></p>`:`<p class="rubriek" style="color:var(--silver)">De Crewppe maakt de datum nog bekend</p>`}
+  ${gif?`<div class="gif"><img src="${esc(gif)}" alt="Beeldmateriaal uit de archieven van de Gruppe"></div>`:''}
+  ${ooit&&top.length?`<div class="ruit"><i></i></div><p class="rubriek">Bovenaan het bord</p><p>${top.map(s=>esc(s.naam)).join(' · ')}</p>`:''}</div>`;
+}
+let klokTimer=null;
+function startKlok(){
+  clearInterval(klokTimer);const vo=volgendeOpening();if(!vo)return;
+  const doel=new Date(vo.opent_op).getTime(),verschil=new Date(st.nu).getTime()-Date.now();
+  const tik=()=>{
+    const ms=doel-(Date.now()+verschil);
+    if(ms<=0){clearInterval(klokTimer);laadStatus().then(()=>onToon.spel());return;}
+    const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+    if($('dagen'))$('dagen').textContent=d>1?`Nog ${rom(d)} dagen`:d===1?'Nog I dag':'Vandaag';
+    if($('klok'))$('klok').textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  };
+  tik();klokTimer=setInterval(tik,1000);
+}
+
+/* ---------- STAND ---------- */
+onToon.stand=()=>{
+  const sb=st.scorebord.map(s=>({...s,rest:Math.max(0,501-s.punten)}));
+  let rang=0,vorige=null;
+  const rijen=sb.map((s,i)=>{if(s.rest!==vorige){rang=i+1;vorige=s.rest;}return `<tr class="${s.ik?'ik':''}"><td class="r">${rang}</td><td><span class="wie"><span class="ov bol">${s.foto?`<img src="${s.foto}" alt="">`:esc(s.naam[0])}</span>${esc(s.naam)}</span></td><td class="r">${s.levels}</td><td class="rest">${s.rest}</td></tr>`}).join('');
+  $('stand').innerHTML=`<p class="rubriek"><span class="bull"></span>Het bord in De Skuur</p><h1 class="gxi-h1" style="margin:8px 0 4px">De stand</h1><p style="color:var(--silver);margin:0">Laagste restscore leidt. Iedereen begint op 501.</p>
+  <div class="bord"><table><thead><tr><th class="r">#</th><th>Speler</th><th class="r">Levels</th><th class="r">Rest</th></tr></thead><tbody>${rijen||'<tr><td colspan="4">Nog niemand aan de oche.</td></tr>'}</tbody></table></div>`;
+};
+
+/* ---------- REGISTER ---------- */
+onToon.register=async()=>{
+  const el=$('register');
+  el.innerHTML=`<p class="rubriek">Ledenregister</p><h1 class="gxi-h1" style="margin:8px 0 16px">De twaalf</h1><div class="raster" id="reg"><p class="laden">Bladeren…</p></div>`;
+  try{kaarten=await rpc('gxi_kaarten');}catch(e){$('reg').innerHTML='<p class="laden">Het register is even zoek.</p>';return;}
+  $('reg').innerHTML=kaarten.map(p=>miniHTML({...p,bezet:false,crew:false},false).replace('class="mini"','class="mini" data-reg')).join('');
+  $('reg').onclick=e=>{const b=e.target.closest('.mini');if(!b)return;const p=kaarten.find(k=>k.nr===b.dataset.nr);
+    const d=$('dlgt');dialoog('');d.innerHTML='';const k=document.createElement('div');k.className='kaart';k.style.width='min(260px,70vw)';k.innerHTML=kaartHTML(p,p.foto);d.appendChild(k);$('dlgok').textContent='Sluiten';};
+};
+
+/* ---------- BEHEER ---------- */
+let bh=null;
+onToon.beheer=async()=>{
+  const el=$('beheer');el.innerHTML='<p class="laden">Archief openen…</p>';
+  try{bh=await rpc('gxi_admin_data',{p_code:code});}catch(e){el.innerHTML='<p class="laden">Geen toegang tot het beheer.</p>';return;}
+  const basis=location.origin+location.pathname;
+  const spelers=bh.spelers.filter(s=>s.nr);
+  el.innerHTML=`<div class="bh"><p class="rubriek">Crewppe '27</p><h1 class="gxi-h1" style="margin:8px 0">Beheer</h1>
+  <h2 class="gxi-h2">Leden</h2><div class="scroll"><table><thead><tr><th>Nr</th><th>Lid</th><th>Status</th><th>Neut</th><th></th></tr></thead><tbody>
+  ${spelers.map(s=>`<tr><td>${esc(s.nr)}</td><td>${esc(s.naam)}</td><td>${s.crew?'Crewppe':s.geclaimd?'geclaimd'+(s.heeft_foto?' · foto':''):'open'}</td><td>${s.geclaimd?s.neut_pogingen:''}</td><td class="rij">${s.geclaimd?`<button class="klein" data-link="${esc(s.code)}">Herstellink</button><button class="klein" data-reset="${s.id}" data-naam="${esc(s.naam)}">Reset</button>`:''}</td></tr>`).join('')}
+  </tbody></table></div>
+  <h2 class="gxi-h2">Levels</h2><div class="scroll"><table><thead><tr><th>Nr</th><th>Titel</th><th>Opent</th><th>Status</th><th></th></tr></thead><tbody>
+  ${bh.levels.map(l=>`<tr><td>${lvnr(l.nr)}</td><td>${esc(l.titel)}</td><td>${l.handmatig_open?'met de hand':l.opent_op?new Date(l.opent_op).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'–'}</td><td>${l.is_open?'open':l.klaar?'klaar':'concept'} · ${l.aantal_opgelost} opgelost</td><td><button class="klein" data-bewerk="${l.nr}">Bewerk</button></td></tr>`).join('')}
+  </tbody></table></div>
+  <div class="knoppen"><button class="tweede" id="nieuwlv">Nieuw level</button></div>
+  <div id="lvform"></div>
+  <h2 class="gxi-h2">Wachtkamer</h2>
+  <div class="form"><label>Tekst<textarea id="wt">${esc(bh.wachtkamer?.tekst||'')}</textarea></label>
+  <label>GIF's (één per regel: bestandsnaam in de map gifs, bijvoorbeeld gifs/beer.gif, of een volledige link)<textarea id="wg">${esc((bh.wachtkamer?.gifs||[]).join('\n'))}</textarea></label>
+  <button class="gxi-actie" id="wopslaan">Wachtkamer opslaan</button></div>
+  <div class="voet"><button class="link" id="uitlog">Uitloggen op dit apparaat</button></div></div>`;
+  el.querySelectorAll('[data-link]').forEach(b=>b.onclick=async()=>{const l=`${basis}?code=${b.dataset.link}`;try{await navigator.clipboard.writeText(l);dialoog('Herstellink gekopieerd. Stuur hem alleen naar het lid zelf.');}catch(e){dialoog('Herstellink (kopieer hem zelf):\n'+l);}});
+  el.querySelectorAll('[data-reset]').forEach(b=>b.onclick=async()=>{if(await dialoog(`Kaart van ${b.dataset.naam} resetten? Foto en verklaring worden gewist en de kaart komt weer vrij.`,{ok:'Resetten',annuleer:'Annuleren'})){await rpc('gxi_admin_speler_reset',{p_code:code,p_id:+b.dataset.reset});onToon.beheer();}});
+  el.querySelectorAll('[data-bewerk]').forEach(b=>b.onclick=()=>lvForm(bh.levels.find(l=>l.nr===+b.dataset.bewerk)));
+  $('nieuwlv').onclick=()=>lvForm({nr:Math.max(0,...bh.levels.map(l=>l.nr))+1,titel:'',soort:'vraag',punten:10,klaar:false,handmatig_open:false});
+  $('wopslaan').onclick=async()=>{await rpc('gxi_admin_wachtkamer',{p_code:code,p_waarde:{tekst:$('wt').value.trim(),gifs:$('wg').value.split('\n').map(s=>s.trim()).filter(Boolean)}});dialoog('De wachtkamer is ingericht.');};
+  $('uitlog').onclick=()=>{opslag.del('gxi-code');location.href=basis;};
+};
+const lokaal=d=>{if(!d)return'';const t=new Date(d);const p=n=>String(n).padStart(2,'0');return `${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}T${p(t.getHours())}:${p(t.getMinutes())}`;};
+function lvForm(l){
+  let media=l.media_url||'',mtype=l.media_type||'';
+  $('lvform').innerHTML=`<div class="paneel" style="margin-top:16px"><h3 class="gxi-h2">Level ${lvnr(l.nr)}</h3><div class="form">
+  <label>Nummer<input id="fnr" type="number" min="0" value="${l.nr}"></label>
+  <label>Titel<input id="ftitel" value="${esc(l.titel||'')}" placeholder="Bijvoorbeeld: De laatste pijl"></label>
+  <label>Soort<select id="fsoort"><option value="vraag">Open vraag</option><option value="meerkeuze">Meerkeuze</option><option value="info">Mededeling (geen antwoord)</option></select></label>
+  <label>Intro<textarea id="fintro">${esc(l.intro||'')}</textarea></label>
+  <label>Beeld (foto, GIF of video)<input id="fmedia" type="file" accept="image/*,video/mp4"></label>
+  <div id="fprev">${media?'<p style="margin:0;font-size:14px">Er hangt een beeld aan dit level. <button class="klein" id="fweg">Weghalen</button></p>':''}</div>
+  <label>Vraag<input id="fvraag" value="${esc(l.vraag||'')}"></label>
+  <label>Opties bij meerkeuze (één per regel)<textarea id="fopties">${esc((l.opties||[]).join('\n'))}</textarea></label>
+  <label>Goede antwoord(en), gescheiden door |<input id="fantw" value="${esc(l.antwoord||'')}" autocomplete="off"></label>
+  <label>Punten<input id="fpunten" type="number" min="1" value="${l.punten||10}"></label>
+  <label>Onthulling na het oplossen<textarea id="fonth">${esc(l.onthulling||'')}</textarea></label>
+  <label>Opent op<input id="fopent" type="datetime-local" value="${lokaal(l.opent_op)}"></label>
+  <label class="vinkje"><input type="checkbox" id="fhand" ${l.handmatig_open?'checked':''}> Nu met de hand openzetten</label>
+  <label class="vinkje"><input type="checkbox" id="fklaar" ${l.klaar?'checked':''}> Klaar (pas dan kan het level open)</label>
+  <div class="rij"><button class="gxi-actie" style="flex:1" id="fopslaan">Opslaan</button></div>
+  <div class="rij"><button class="klein" id="freset">Oplossingen wissen</button><button class="klein" id="fdel">Level verwijderen</button></div></div></div>`;
+  $('fsoort').value=l.soort||'vraag';
+  $('lvform').scrollIntoView({behavior:rustig()?'auto':'smooth'});
+  $('fweg')&&($('fweg').onclick=()=>{media='';mtype='';$('fprev').innerHTML='<p style="margin:0;font-size:14px">Beeld wordt weggehaald bij opslaan.</p>';});
+  $('fmedia').onchange=async e=>{
+    const f=e.target.files[0];if(!f)return;
+    if(f.type==='image/gif'||f.type.startsWith('video')){
+      if(f.size>3e6){dialoog('Dit bestand is groter dan 3 MB. Maak het kleiner en probeer het opnieuw.');return;}
+      media=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f);});mtype=f.type;
+    }else{
+      const url=URL.createObjectURL(f),img=new Image();img.src=url;await img.decode();
+      const s=Math.min(1,1400/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+      c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      media=c.toDataURL('image/jpeg',.82);mtype='image/jpeg';URL.revokeObjectURL(url);
+    }
+    $('fprev').innerHTML=mtype.startsWith('video')?'<p style="margin:0;font-size:14px">Video klaar om op te slaan.</p>':`<img src="${media}" alt="Voorbeeld" style="max-width:200px;display:block">`;
+  };
+  $('fopslaan').onclick=async()=>{
+    const o=$('fopent').value;
+    const lv={nr:+$('fnr').value,titel:$('ftitel').value.trim(),soort:$('fsoort').value,intro:$('fintro').value,media_url:media,media_type:mtype,vraag:$('fvraag').value.trim(),
+      opties:$('fopties').value.split('\n').map(s=>s.trim()).filter(Boolean),antwoord:$('fantw').value.trim(),punten:+$('fpunten').value||10,onthulling:$('fonth').value,
+      opent_op:o?new Date(o).toISOString():'',handmatig_open:$('fhand').checked,klaar:$('fklaar').checked};
+    if(lv.soort!=='info'&&!lv.antwoord){dialoog('Vul eerst het goede antwoord in.');return;}
+    try{await rpc('gxi_admin_level_opslaan',{p_code:code,p_level:lv});await dialoog('Level opgeslagen.');onToon.beheer();}catch(e){dialoog('Opslaan mislukt: '+e.message);}
+  };
+  $('freset').onclick=async()=>{if(await dialoog('Alle oplossingen en pogingen van dit level wissen?',{ok:'Wissen',annuleer:'Annuleren'})){await rpc('gxi_admin_reset_level',{p_code:code,p_nr:l.nr});onToon.beheer();}};
+  $('fdel').onclick=async()=>{if(await dialoog('Dit level definitief verwijderen? Dat kan niet ongedaan worden gemaakt.',{ok:'Verwijderen',annuleer:'Annuleren'})){await rpc('gxi_admin_level_verwijderen',{p_code:code,p_nr:l.nr});onToon.beheer();}};
+}
+
+/* ---------- herstellink ---------- */
+const q=new URLSearchParams(location.search).get('code');
+if(q){opslag.set('gxi-code',q.trim().toUpperCase());history.replaceState(null,'',location.pathname);}
+start();
+}
+</script>
+</body>
+</html>
