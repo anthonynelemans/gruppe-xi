@@ -529,8 +529,8 @@ function wachtHTML(){
   if(!gif&&gifs.length){const vorige=opslag.get('gxi-laatste-gif');const keus=gifs.length>1?gifs.filter(g=>g.src!==vorige):gifs;gif=keus[Math.floor(Math.random()*keus.length)];opslag.set('gxi-laatste-gif',gif.src);}
   if(gif){const oud=gifs.find(g=>g.src===gif.src);gif=oud||gif;wachtGif=gif.src;}
   const ooit=open().length>0;
-  const kop=ooit?'Even geduld, mannen':'Ekkes geduld!';
-  const tekst=ooit?(w.tekst||'De Crewppe is aan het cooken op de volgende ronde.'):'De Crewppe is aan het cooken op de Voorronde.';
+  const kop=w.kop||'Ekkes geduld!';
+  const tekst=w.tekst||'De Crewppe is aan het cooken op de volgende ronde.';
   const top=st.scorebord.slice(0,3);
   const beeld=gif?`<div class="w-beeld"><p class="w-onder">${esc(gif.tekst||'Geniet ondertussen van hoe hontig dit preike al is.')}</p><div class="gif">${/\.(mp4|webm|mov)$/i.test(gif.src)?`<video src="${esc(gif.src)}" autoplay muted loop playsinline aria-label="Beeldmateriaal uit de archieven van de Gruppe"></video>`:`<img src="${esc(gif.src)}" alt="Beeldmateriaal uit de archieven van de Gruppe">`}</div></div>`:'';
   const klok=vo?`<div class="w-klok"><p class="rubriek">${rondeNaam(vo.nr)} opent op ${romDatum(new Date(vo.opent_op))} om ${tijd(new Date(vo.opent_op))} uur</p><p class="teller-groot" id="dagen"></p><p class="klok" id="klok"></p></div>`:`<div class="w-klok"><p class="rubriek">De Crewppe maakt de datum nog bekend</p></div>`;
@@ -585,7 +585,7 @@ onToon.beheer=async()=>{
   <div class="knoppen"><button class="tweede" id="nieuwlv">Nieuwe ronde</button></div>
   <div id="lvform"></div>
   <h2 class="gxi-h2">Wachtkamer</h2>
-  <div class="form"><label>Tekst<textarea id="wt">${esc(bh.wachtkamer?.tekst||'')}</textarea></label>
+  <div class="form"><label>Kop<input id="wk" value="${esc(bh.wachtkamer?.kop||'')}" placeholder="Ekkes geduld!"></label><label>Tekst<textarea id="wt">${esc(bh.wachtkamer?.tekst||'')}</textarea></label>
   <label>Beeldmateriaal (één per regel: pad | onderschrift, bijvoorbeeld gifs/ger.mp4 | Geniet ondertussen van hoe hontig d'n Ger al is.)<textarea id="wg">${esc((bh.wachtkamer?.gifs||[]).map(g=>typeof g==='string'?g:(g.tekst?g.src+' | '+g.tekst:g.src)).join('\n'))}</textarea></label>
   <button class="gxi-actie" id="wopslaan">Wachtkamer opslaan</button></div>
   <div class="voet"><button class="link" id="uitlog">Uitloggen op dit apparaat</button></div></div>`;
@@ -593,7 +593,7 @@ onToon.beheer=async()=>{
   el.querySelectorAll('[data-reset]').forEach(b=>b.onclick=async()=>{if(await dialoog(`Kaart van ${b.dataset.naam} resetten? Foto en verklaring worden gewist en de kaart komt weer vrij.`,{ok:'Resetten',annuleer:'Annuleren'})){await rpc('gxi_admin_speler_reset',{p_code:code,p_id:+b.dataset.reset});onToon.beheer();}});
   el.querySelectorAll('[data-bewerk]').forEach(b=>b.onclick=()=>lvForm(bh.levels.find(l=>l.nr===+b.dataset.bewerk)));
   $('nieuwlv').onclick=()=>lvForm({nr:Math.max(0,...bh.levels.map(l=>l.nr))+1,titel:'',soort:'vraag',punten:10,klaar:false,handmatig_open:false});
-  $('wopslaan').onclick=async()=>{await rpc('gxi_admin_wachtkamer',{p_code:code,p_waarde:{tekst:$('wt').value.trim(),gifs:$('wg').value.split('\n').map(s=>s.trim()).filter(Boolean).map(r=>{const[src,...t]=r.split('|');return t.length?{src:src.trim(),tekst:t.join('|').trim()}:{src:src.trim()};})}});dialoog('De wachtkamer is ingericht.');};
+  $('wopslaan').onclick=async()=>{await rpc('gxi_admin_wachtkamer',{p_code:code,p_waarde:{kop:$('wk').value.trim(),tekst:$('wt').value.trim(),gifs:$('wg').value.split('\n').map(s=>s.trim()).filter(Boolean).map(r=>{const[src,...t]=r.split('|');return t.length?{src:src.trim(),tekst:t.join('|').trim()}:{src:src.trim()};})}});dialoog('De wachtkamer is ingericht.');};
   $('uitlog').onclick=()=>{opslag.del('gxi-code');location.href=basis;};
 };
 const lokaal=d=>{if(!d)return'';const t=new Date(d);const p=n=>String(n).padStart(2,'0');return `${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}T${p(t.getHours())}:${p(t.getMinutes())}`;};
