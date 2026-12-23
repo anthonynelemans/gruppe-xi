@@ -468,7 +468,7 @@ async function ververs(){
   const t=document.querySelector('.step.on')?.id;
   if(!['spel','stand'].includes(t))return;
   if(t==='spel'&&document.activeElement&&document.activeElement.classList.contains('invoer'))return;
-  try{await laadStatus();onToon[t]();}catch(e){}
+  try{const voor=JSON.stringify({...st,nu:0});await laadStatus();if(JSON.stringify({...st,nu:0})===voor)return;onToon[t]();}catch(e){}
 }
 $('tabs').onclick=e=>{const b=e.target.closest('button[data-tab]');if(b)toon(b.dataset.tab);};
 
@@ -522,13 +522,15 @@ function bindLevel(l){
   $('dien').onclick=dien;
   $('antw')&&$('antw').addEventListener('keydown',e=>{if(e.key==='Enter')dien()});
 }
+let wachtGif=null;
 function wachtHTML(){
   const vo=volgendeOpening(),w=st.wachtkamer||{},gifs=(w.gifs||[]).filter(Boolean).map(g=>typeof g==='string'?{src:g}:g);
-  let gif=null;
-  if(gifs.length){const vorige=opslag.get('gxi-laatste-gif');const keus=gifs.length>1?gifs.filter(g=>g.src!==vorige):gifs;gif=keus[Math.floor(Math.random()*keus.length)];opslag.set('gxi-laatste-gif',gif.src);}
+  let gif=gifs.find(g=>g.src===wachtGif)||null;
+  if(!gif&&gifs.length){const vorige=opslag.get('gxi-laatste-gif');const keus=gifs.length>1?gifs.filter(g=>g.src!==vorige):gifs;gif=keus[Math.floor(Math.random()*keus.length)];opslag.set('gxi-laatste-gif',gif.src);}
+  if(gif){const oud=gifs.find(g=>g.src===gif.src);gif=oud||gif;wachtGif=gif.src;}
   const ooit=open().length>0;
-  const kop=ooit?'Even geduld, mannen':'Het spel begint';
-  const tekst=ooit?(w.tekst||'De Crewppe is aan het cooken op de volgende ronde.'):'Binnenkort openen we de eerste spelronde.';
+  const kop=ooit?'Even geduld, mannen':'Ekkes geduld!';
+  const tekst=ooit?(w.tekst||'De Crewppe is aan het cooken op de volgende ronde.'):'De Crewppe is aan het cooken op de Voorronde.';
   const top=st.scorebord.slice(0,3);
   const beeld=gif?`<div class="w-beeld"><p class="w-onder">${esc(gif.tekst||'Geniet ondertussen van hoe hontig dit preike al is.')}</p><div class="gif">${/\.(mp4|webm|mov)$/i.test(gif.src)?`<video src="${esc(gif.src)}" autoplay muted loop playsinline aria-label="Beeldmateriaal uit de archieven van de Gruppe"></video>`:`<img src="${esc(gif.src)}" alt="Beeldmateriaal uit de archieven van de Gruppe">`}</div></div>`:'';
   const klok=vo?`<div class="w-klok"><p class="rubriek">${rondeNaam(vo.nr)} opent op ${romDatum(new Date(vo.opent_op))} om ${tijd(new Date(vo.opent_op))} uur</p><p class="teller-groot" id="dagen"></p><p class="klok" id="klok"></p></div>`:`<div class="w-klok"><p class="rubriek">De Crewppe maakt de datum nog bekend</p></div>`;
