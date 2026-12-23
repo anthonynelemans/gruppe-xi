@@ -34,6 +34,14 @@ button{font-weight:600;line-height:24px;cursor:pointer}
 <style>
 header{border-bottom:1px solid var(--gold);text-align:center;padding:16px;position:sticky;top:0;background:var(--ink);z-index:5}
 header .gxi-merk{font-size:18px}
+.wkt{margin:4px 0 0;font:600 12px/16px Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--silver);font-variant-numeric:tabular-nums}
+.wkt b{color:var(--gold);font-weight:600}
+.fragment{margin-top:16px;padding:16px;border:1px solid var(--gold);border-radius:4px}
+.fragment .rubriek{margin:0 0 8px}
+.fragment p{white-space:pre-line;margin:0;font-style:italic}
+.fragment .media{margin:0 0 12px}
+.gemist{margin-top:16px;padding:16px;border-radius:4px;border:1px solid var(--silver);color:var(--silver)}
+.aftel{color:var(--gold)}
 main{max-width:560px;margin:0 auto;padding:24px 16px 72px}
 .step{display:none}.step.on{display:block}
 .kop{text-align:center;margin:8px 0}
@@ -49,6 +57,7 @@ main{max-width:560px;margin:0 auto;padding:24px 16px 72px}
 .wapen{display:block;width:min(260px,70vw);min-width:180px;height:auto;margin:12px auto 0;padding:5%}
 </style>
 <header><span class="gxi-merk">Grvppe XI</span>
+<p class="wkt" id="wkt" hidden></p>
 <nav class="tabs" id="tabs" hidden><div>
   <button data-tab="spel">Spel</button><button data-tab="stand">Scores</button><button data-tab="register">Register</button><button data-tab="beheer" id="tabbeheer" hidden>Beheer</button>
 </div></nav>
@@ -319,6 +328,28 @@ const opslag={get(k){try{return localStorage.getItem(k)}catch(e){return null}},s
 const rustig=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ROM=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
 const rom=n=>{let s='';for(const[v,t]of ROM)while(n>=v){s+=t;n-=v}return s||'–'};
+function resttekst(ms){
+  if(ms<=0)return'';
+  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5),m=Math.ceil(ms/6e4);
+  if(d>=2)return `Nog ${rom(d)} dagen`;
+  if(h>=2)return `Nog ${h} uur`;
+  return `Nog ${m} ${m===1?'minuut':'minuten'}`;
+}
+function servernu(){return st?Date.now()+(new Date(st.nu).getTime()-laadMoment):Date.now();}
+let laadMoment=Date.now();
+function tikAlles(){
+  document.querySelectorAll('[data-aftel]').forEach(e=>{const ms=new Date(e.dataset.aftel).getTime()-servernu();e.textContent=ms>0?resttekst(ms):'Gesloten';});
+  const w=$('wkt');if(!w)return;
+  const start=st&&st.weekend&&st.weekend.start?new Date(st.weekend.start).getTime():null;
+  if(!start||!code){w.hidden=true;return;}
+  const ms=start-servernu();
+  if(ms<=-4*864e5){w.hidden=true;return;}
+  w.hidden=false;
+  if(ms<=0){w.innerHTML='<b>Het Gruppe XI Weekend is begonnen</b>';return;}
+  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sec=Math.floor(ms/1e3)%60,p=n=>String(n).padStart(2,'0');
+  w.innerHTML=d>=1?`Nog <b>${rom(d)}</b> ${d===1?'dag':'dagen'} tot het weekend`:`Nog <b>${p(h)}:${p(m)}:${p(sec)}</b> tot het weekend`;
+}
+setInterval(()=>{if(!document.hidden)tikAlles();},1000);
 const lvnr=n=>n===0?'0':rom(n);
 const rondeNaam=n=>n===0?'Voorronde':'Ronde '+rom(n);
 const romDatum=d=>`${rom(d.getDate())} · ${rom(d.getMonth()+1)} · ${rom(d.getFullYear())}`;
@@ -463,7 +494,7 @@ $('crewlogin')&&($('crewlogin').onclick=async()=>{
 
 /* ================= APP ================= */
 let code=null,st=null,gekozen=null,timer=null;
-async function laadStatus(){st=await rpc('gxi_status',{p_code:code});return st;}
+async function laadStatus(){st=await rpc('gxi_status',{p_code:code});laadMoment=Date.now();tikAlles();return st;}
 async function start(){
   code=opslag.get('gxi-code');
   if(!code){$('tabs').hidden=true;toon('s0',true);return;}
@@ -492,7 +523,7 @@ onToon.spel=()=>{
   const el=$('spel'),op=open(),onopgelost=op.filter(l=>!l.opgelost&&l.soort!=='info'&&!l.gesloten);
   let lv=gekozen!=null?op.find(l=>l.nr===gekozen):null;
   if(!lv)lv=onopgelost[onopgelost.length-1]||null;
-  const lijst=op.length?`<div class="ruit"><i></i></div><p class="rubriek">Alle rondes</p><ul class="lijst">${op.slice().reverse().map(l=>`<li><button data-lv="${l.nr}"><span class="nr">${lvnr(l.nr)}</span><span>${esc(l.titel)}</span><span class="st${l.opgelost||l.soort==='info'?' ok':''}">${l.soort==='info'?'gelezen':l.opgelost?'opgelost · '+l.mijn_punten+' pt':l.gesloten?'gesloten':'open'}</span></button></li>`).join('')}</ul>`:'';
+  const lijst=op.length?`<div class="ruit"><i></i></div><p class="rubriek">Alle rondes</p><ul class="lijst">${op.slice().reverse().map(l=>`<li><button data-lv="${l.nr}"><span class="nr">${lvnr(l.nr)}</span><span>${esc(l.titel)}</span><span class="st${l.opgelost||l.soort==='info'?' ok':''}">${l.soort==='info'?'gelezen':l.opgelost?'opgelost · '+l.mijn_punten+' pt':l.gesloten?'gemist · 0 pt':'open'}</span></button></li>`).join('')}</ul>`:'';
   el.innerHTML=(lv?levelHTML(lv):wachtHTML())+lijst;
   if(lv)bindLevel(lv);else startKlok();
   el.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{gekozen=+b.dataset.lv;onToon.spel();window.scrollTo({top:0,behavior:rustig()?'auto':'smooth'})});
@@ -502,15 +533,20 @@ function mediaHTML(l){
   if(!l.media_url)return'';
   return `<div class="media">${(l.media_type||'').startsWith('video')?`<video src="${esc(l.media_url)}" controls playsinline></video>`:`<img src="${esc(l.media_url)}" alt="Beeld bij ${rondeNaam(l.nr)}">`}</div>`;
 }
+function fragmentHTML(l){
+  if(!l.onthulling&&!l.fragment_url)return'';
+  const beeld=l.fragment_url?`<div class="media">${(l.fragment_type||'').startsWith('video')?`<video src="${esc(l.fragment_url)}" controls playsinline></video>`:`<img src="${esc(l.fragment_url)}" alt="Beeld bij het fragment">`}</div>`:'';
+  return `<div class="fragment"><p class="rubriek">Fragment ${rom(l.nr+1)}</p>${beeld}${l.onthulling?`<p>${esc(l.onthulling)}</p>`:''}</div>`;
+}
 function levelHTML(l){
   const n=lvnr(l.nr);
   let invul='';
-  if(l.soort==='info'){invul=l.onthulling?`<div class="goed">♥ Mededeling<p>${esc(l.onthulling)}</p></div>`:'';}
-  else if(!l.opgelost&&l.gesloten){invul=`<div class="goed" style="border-color:var(--silver);color:var(--silver)">♥ Gesloten<p>De deadline van deze ronde is verstreken. De Crewppe sluit de boeken.</p></div>`;}
-  else if(l.opgelost){invul=`<div class="goed">♥ Opgelost · ${l.mijn_punten} punten${l.onthulling?`<p>${esc(l.onthulling)}</p>`:''}</div>`;}
+  if(l.soort==='info'){invul=fragmentHTML(l);}
+  else if(!l.opgelost&&l.gesloten){invul=`<div class="gemist">Gemist · 0 punten<p style="margin:8px 0 0">De deadline is verstreken. De Crewppe sluit de boeken.${l.juist?` Het juiste antwoord was: <strong>${esc(l.juist)}</strong>.`:''}</p></div>${fragmentHTML(l)}`;}
+  else if(l.opgelost){invul=`<div class="goed">♥ Opgelost · ${l.mijn_punten} punten${l.gesloten&&l.juist?`<p>Het juiste antwoord: ${esc(l.juist)}</p>`:''}</div>${fragmentHTML(l)}`;}
   else if(l.soort==='meerkeuze'&&Array.isArray(l.opties)){invul=`<div class="opties" role="group" aria-label="Kies een antwoord">${l.opties.map(o=>`<button class="optie" aria-pressed="false">${esc(o)}</button>`).join('')}</div><div class="knoppen"><button class="gxi-actie" id="dien" disabled>Dien antwoord in</button></div><p class="melding" id="mlv" role="status"></p>`;}
   else{invul=`<label class="veld" for="antw">Jouw antwoord</label><input class="invoer" id="antw" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="knoppen"><button class="gxi-actie" id="dien">Dien antwoord in</button></div><p class="melding" id="mlv" role="status"></p>`;}
-  return `<div class="paneel"><p class="rubriek">${rondeNaam(l.nr)}</p><h1 class="gxi-h1 lvkop">${esc(l.titel)}</h1>${l.intro?`<p class="intro">${esc(l.intro)}</p>`:''}${mediaHTML(l)}${l.vraag?`<p class="intro"><strong>${esc(l.vraag)}</strong></p>`:''}${l.sluit_op&&!l.opgelost&&!l.gesloten?`<p class="klok" style="font-size:15px">Deadline: ${romDatum(new Date(l.sluit_op))} om ${tijd(new Date(l.sluit_op))} uur</p>`:''}<div id="invul">${invul}</div><p class="klok" style="font-size:14px;margin:12px 0 0">${l.aantal_opgelost} van de tien hebben deze ronde opgelost.</p></div>`;
+  return `<div class="paneel"><p class="rubriek">${rondeNaam(l.nr)}</p><h1 class="gxi-h1 lvkop">${esc(l.titel)}</h1>${l.intro?`<p class="intro">${esc(l.intro)}</p>`:''}${mediaHTML(l)}${l.vraag?`<p class="intro"><strong>${esc(l.vraag)}</strong></p>`:''}${l.sluit_op&&!l.opgelost&&!l.gesloten?`<p class="klok" style="font-size:15px">Deadline: ${romDatum(new Date(l.sluit_op))} om ${tijd(new Date(l.sluit_op))} uur · <span class="aftel" data-aftel="${esc(l.sluit_op)}">${resttekst(new Date(l.sluit_op)-servernu())}</span></p>`:''}<div id="invul">${invul}</div><p class="klok" style="font-size:14px;margin:12px 0 0">${l.aantal_opgelost} van de tien hebben deze ronde opgelost.</p></div>`;
 }
 function bindLevel(l){
   if(l.opgelost||l.soort==='info'||l.gesloten)return;
@@ -593,8 +629,12 @@ onToon.beheer=async()=>{
   <h2 class="gxi-h2">Rondes</h2><div class="scroll"><table><thead><tr><th>Nr</th><th>Titel</th><th>Opent</th><th>Deadline</th><th>Status</th><th></th></tr></thead><tbody>
   ${bh.levels.map(l=>`<tr><td>${lvnr(l.nr)}</td><td>${esc(l.titel)}</td><td>${l.handmatig_open?'met de hand':l.opent_op?new Date(l.opent_op).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'–'}</td><td>${l.sluit_op?new Date(l.sluit_op).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'–'}</td><td>${l.is_open?(l.sluit_op&&new Date(l.sluit_op)<new Date()?'gesloten':'open'):l.klaar?'klaar':'concept'} · ${l.aantal_opgelost} opgelost</td><td class="knop"><button class="klein" data-bewerk="${l.nr}">Bewerk</button></td></tr>`).join('')}
   </tbody></table></div>
+  ${bh.levels.filter(l=>l.is_open&&l.soort!=='info'&&!(l.sluit_op&&new Date(l.sluit_op)<new Date())).map(l=>`<p style="font-size:15px;margin:8px 0 0"><strong>${rondeNaam(l.nr)} · nog niet gespeeld:</strong> ${l.nog_niet.length?l.nog_niet.map(esc).join(', '):'iedereen is binnen'}</p>`).join('')}
   <div class="knoppen"><button class="tweede" id="nieuwlv">Nieuwe ronde</button></div>
   <div id="lvform"></div>
+  <h2 class="gxi-h2">Weekend</h2>
+  <div class="form"><label>Start van het weekend (voor de aftelklok)<input id="wkstart" type="datetime-local" value="${lokaal(bh.weekend&&bh.weekend.start)}"></label>
+  <button class="gxi-actie" id="wkopslaan">Opslaan</button></div>
   <h2 class="gxi-h2">Wachtkamer</h2>
   <div class="form"><label>Kop<input id="wk" value="${esc(bh.wachtkamer?.kop||'')}" placeholder="Ekkes geduld!"></label><label>Tekst<textarea id="wt">${esc(bh.wachtkamer?.tekst||'')}</textarea></label>
   <label>Filmpjes<textarea id="wg" rows="7" placeholder="gifs/naam.mp4 | Onderschrift boven het filmpje">${esc((bh.wachtkamer?.gifs||[]).map(g=>typeof g==='string'?{src:g}:g).map(g=>g.src+' | '+(g.tekst||STD_ONDER)).join('\n'))}</textarea></label>
@@ -605,11 +645,12 @@ onToon.beheer=async()=>{
   el.querySelectorAll('[data-bewerk]').forEach(b=>b.onclick=()=>lvForm(bh.levels.find(l=>l.nr===+b.dataset.bewerk)));
   $('nieuwlv').onclick=()=>lvForm({nr:Math.max(0,...bh.levels.map(l=>l.nr))+1,titel:'',soort:'vraag',punten:10,klaar:false,handmatig_open:false});
   $('wopslaan').onclick=async()=>{await rpc('gxi_admin_wachtkamer',{p_code:code,p_waarde:{kop:$('wk').value.trim(),tekst:$('wt').value.trim(),gifs:$('wg').value.split('\n').map(s=>s.trim()).filter(Boolean).map(r=>{const[src,...t]=r.split('|');return t.length?{src:src.trim(),tekst:t.join('|').trim()}:{src:src.trim()};})}});dialoog('De wachtkamer is ingericht.');};
+  $('wkopslaan').onclick=async()=>{const v=$('wkstart').value;if(!v){dialoog('Vul eerst een datum en tijd in.');return;}await rpc('gxi_admin_weekend',{p_code:code,p_start:new Date(v).toISOString()});await laadStatus();dialoog('De aftelklok is gezet.');};
   $('uitlog').onclick=()=>{opslag.del('gxi-code');location.href=basis;};
 };
 const lokaal=d=>{if(!d)return'';const t=new Date(d);const p=n=>String(n).padStart(2,'0');return `${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}T${p(t.getHours())}:${p(t.getMinutes())}`;};
 function lvForm(l){
-  let media=l.media_url||'',mtype=l.media_type||'';
+  let media=l.media_url||'',mtype=l.media_type||'',frag=l.fragment_url||'',ftype=l.fragment_type||'';
   $('lvform').innerHTML=`<div class="paneel" style="margin-top:16px"><h3 class="gxi-h2">${rondeNaam(l.nr)}</h3><div class="form">
   <label>Nummer<input id="fnr" type="number" min="0" value="${l.nr}"></label>
   <label>Titel<input id="ftitel" value="${esc(l.titel||'')}" placeholder="Bijvoorbeeld: De laatste pijl"></label>
@@ -621,7 +662,9 @@ function lvForm(l){
   <label>Opties bij meerkeuze (één per regel)<textarea id="fopties">${esc((l.opties||[]).join('\n'))}</textarea></label>
   <label>Goede antwoord(en), gescheiden door |<input id="fantw" value="${esc(l.antwoord||'')}" autocomplete="off"></label>
   <label>Punten<input id="fpunten" type="number" min="1" value="${l.punten||10}"></label>
-  <label>Onthulling na het oplossen<textarea id="fonth">${esc(l.onthulling||'')}</textarea></label>
+  <label>Fragment: tekst (zichtbaar na oplossen, of voor iedereen na de deadline)<textarea id="fonth" rows="6">${esc(l.onthulling||'')}</textarea></label>
+  <label>Fragment: beeld<input id="ffrag" type="file" accept="image/*"></label>
+  <div id="ffprev">${l.fragment_url?'<p style="margin:0;font-size:14px">Er hangt een fragmentbeeld aan deze ronde. <button class="klein" id="ffweg">Weghalen</button></p>':''}</div>
   <label>Opent op<input id="fopent" type="datetime-local" value="${lokaal(l.opent_op)}"></label>
   <label>Deadline (leeg = geen deadline)<input id="fsluit" type="datetime-local" value="${lokaal(l.sluit_op)}"></label>
   <label class="vinkje"><input type="checkbox" id="fhand" ${l.handmatig_open?'checked':''}> Nu met de hand openzetten</label>
@@ -631,6 +674,16 @@ function lvForm(l){
   $('fsoort').value=l.soort||'vraag';
   $('lvform').scrollIntoView({behavior:rustig()?'auto':'smooth'});
   $('fweg')&&($('fweg').onclick=()=>{media='';mtype='';$('fprev').innerHTML='<p style="margin:0;font-size:14px">Beeld wordt weggehaald bij opslaan.</p>';});
+  $('ffweg')&&($('ffweg').onclick=()=>{frag='';ftype='';$('ffprev').innerHTML='<p style="margin:0;font-size:14px">Fragmentbeeld wordt weggehaald bij opslaan.</p>';});
+  $('ffrag').onchange=async e=>{
+    const f=e.target.files[0];if(!f)return;
+    if(f.type==='image/gif'){if(f.size>3e6){dialoog('Dit bestand is groter dan 3 MB.');return;}frag=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f);});ftype=f.type;}
+    else{const url=URL.createObjectURL(f),img=new Image();img.src=url;await img.decode();
+      const sc=Math.min(1,1400/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+      c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      frag=c.toDataURL('image/jpeg',.82);ftype='image/jpeg';URL.revokeObjectURL(url);}
+    $('ffprev').innerHTML=`<img src="${frag}" alt="Voorbeeld" style="max-width:200px;display:block">`;
+  };
   $('fmedia').onchange=async e=>{
     const f=e.target.files[0];if(!f)return;
     if(f.type==='image/gif'||f.type.startsWith('video')){
@@ -647,7 +700,7 @@ function lvForm(l){
   $('fopslaan').onclick=async()=>{
     const o=$('fopent').value;
     const lv={nr:+$('fnr').value,titel:$('ftitel').value.trim(),soort:$('fsoort').value,intro:$('fintro').value,media_url:media,media_type:mtype,vraag:$('fvraag').value.trim(),
-      opties:$('fopties').value.split('\n').map(s=>s.trim()).filter(Boolean),antwoord:$('fantw').value.trim(),punten:+$('fpunten').value||10,onthulling:$('fonth').value,
+      opties:$('fopties').value.split('\n').map(s=>s.trim()).filter(Boolean),antwoord:$('fantw').value.trim(),punten:+$('fpunten').value||10,onthulling:$('fonth').value,fragment_url:frag,fragment_type:ftype,
       opent_op:o?new Date(o).toISOString():'',sluit_op:$('fsluit').value?new Date($('fsluit').value).toISOString():'',handmatig_open:$('fhand').checked,klaar:$('fklaar').checked};
     if(lv.soort!=='info'&&!lv.antwoord){dialoog('Vul eerst het goede antwoord in.');return;}
     try{await rpc('gxi_admin_level_opslaan',{p_code:code,p_level:lv});await dialoog('Ronde opgeslagen.');onToon.beheer();}catch(e){dialoog('Opslaan mislukt: '+e.message);}
